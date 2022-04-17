@@ -46,7 +46,8 @@ json/json-lib/databind                 53   22759   68061   90820    485   263
 * EishayParseUTF8Bytes，将UTF8格式的byte[]反序列化为JavaBean对象，
 
 ### 2.2.2 MacOS_M1Max_ARM_Zulu_JDK8
-﻿```
+
+```
 Benchmark                                  Mode  Cnt     Score     Error   Units
 EishayParseTreeString.fastjson2           thrpt    5  1297.637 ±  14.343  ops/ms
 EishayParseTreeString.fastjson1           thrpt    5   649.525 ±   2.845  ops/ms
@@ -74,6 +75,7 @@ EishayParseUTF8BytesPretty.jackson        thrpt    5   861.123 ±   2.946  ops/m
 ```
 
 ### 2.2.3 MacOS_M1Max_ARM_Zulu_JDK11
+
 ```
 Benchmark                                  Mode  Cnt     Score     Error   Units
 EishayParseTreeString.fastjson2           thrpt    5  1113.560 ±   2.853  ops/ms
@@ -102,6 +104,7 @@ EishayParseUTF8BytesPretty.jackson        thrpt    5   883.384 ±   4.067  ops/m
 ```
 
 ### 2.2.4 MacOS_M1Max_ARM_Zulu_JDK17
+
 ```
 Benchmark                                  Mode  Cnt     Score     Error   Units
 EishayParseTreeString.fastjson2           thrpt    5  1310.585 ±   4.254  ops/ms
@@ -132,7 +135,12 @@ EishayParseUTF8BytesPretty.jackson        thrpt    5   832.620 ±   3.739  ops/m
 ## 2.3 WriteString
 * 测试代码 https://github.com/alibaba/fastjson2/blob/2.0.0/core/src/test/java/com/alibaba/fastjson_perf/eishay/EishayWrite.java
 
+### 2.3.1 场景介绍及结论
+* EishayWriteString场景，将JavaBean对象序列化为字符串。这个场景中，fastjson2比fastjson1和jackson分别有164%和85%的性能提升
+* EishayWriteUTF8Bytes场景，将JavaBean对象序列化为UTF8格式的byte数组。这个场景中，fastjson2比fastjson1和jackson分别有185%和93%的性能提升
+
 ### 2.3.2 MacOS_M1Max_ARM_Zulu_JDK8
+
 ```
 Benchmark                         Mode  Cnt     Score   Error   Units
 EishayWriteString.fastjson2      thrpt    5  3076.439 ± 4.692  ops/ms
@@ -142,9 +150,10 @@ EishayWriteString.jackson        thrpt    5  1664.961 ± 3.204  ops/ms
 EishayWriteUTF8Bytes.fastjson2   thrpt    5  2868.597 ± 5.674  ops/ms
 EishayWriteUTF8Bytes.fastjson1   thrpt    5  1005.945 ± 3.602  ops/ms
 EishayWriteUTF8Bytes.jackson     thrpt    5  1481.545 ± 5.302  ops/ms
-```﻿
+```
 
 ### 2.3.3 MacOS_M1Max_ARM_Zulu_JDK11
+
 ```
 Benchmark                        Mode  Cnt     Score    Error   Units
 EishayWriteString.fastjson2     thrpt    5  2816.795 ± 11.322  ops/ms
@@ -157,6 +166,7 @@ EishayWriteUTF8Bytes.jackson    thrpt    5  1381.491 ± 12.199  ops/ms
 ```
 
 ### 2.3.4 MacOS_M1Max_ARM_Zulu_JDK17
+
 ```
 Benchmark                        Mode  Cnt     Score    Error   Units
 EishayWriteString.fastjson2     thrpt    5  3064.658 ± 16.216  ops/ms
