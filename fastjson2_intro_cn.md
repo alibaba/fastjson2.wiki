@@ -14,7 +14,8 @@ FASTJSON 2.0是FASTJSON项目的重要升级，目标是为下一个十年提供
 	<version>2.0.0</version>
 </dependency>
 ```
-https://repo1.maven.org/maven2/com/alibaba/fastjson2
+https://repo1.maven.org/maven2/com/alibaba/fastjson2/fastjson2/
+
 
 ## 2.2
 如果原来使用fastjson 1.2.x版本，可以使用兼容包，兼容包不能保证100%兼容，请仔细测试验证，发现问题请及时反馈。
