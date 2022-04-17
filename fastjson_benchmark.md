@@ -26,7 +26,7 @@ json/json-lib/databind                 53   22759   68061   90820    485   263
 * ZuluJDK
 
 ## 2.1.1 比较的版本
-* Fastjson 2.0.0
+* Fastjson 2.0.1
 * Fastjson 1.2.79
 * Jackson 2.12.4
 
@@ -36,7 +36,7 @@ json/json-lib/databind                 53   22759   68061   90820    485   263
 * JDK 17 zulu17.32.13-ca-jdk17.0.2-macosx_aarch64
 
 ## 2.2 Parse性能比较
-* 测试代码 https://github.com/alibaba/fastjson2/blob/2.0.0/core/src/test/java/com/alibaba/fastjson_perf/eishay/EishayParse.java
+* 测试代码 https://github.com/alibaba/fastjson2/blob/2.0.1/core/src/test/java/com/alibaba/fastjson_perf/eishay/EishayParse.java
 
 
 ### 2.2.1 场景介绍及结论
@@ -133,7 +133,7 @@ EishayParseUTF8BytesPretty.jackson        thrpt    5   832.620 ±   3.739  ops/m
 ```
 
 ## 2.3 WriteString
-* 测试代码 https://github.com/alibaba/fastjson2/blob/2.0.0/core/src/test/java/com/alibaba/fastjson_perf/eishay/EishayWrite.java
+* 测试代码 https://github.com/alibaba/fastjson2/blob/2.0.1/core/src/test/java/com/alibaba/fastjson_perf/eishay/EishayWrite.java
 
 ### 2.3.1 场景介绍及结论
 * EishayWriteString场景，将JavaBean对象序列化为字符串。这个场景中，fastjson2比fastjson1和jackson分别有164%和85%的性能提升
