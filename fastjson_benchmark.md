@@ -26,7 +26,7 @@ json/json-lib/databind                 53   22759   68061   90820    485   263
 * ZuluJDK
 
 ## 2.1.1 比较的版本
-* Fastjson 2.0.0-preview_87
+* Fastjson 2.0.0
 * Fastjson 1.2.79
 * Jackson 2.12.4
 
