@@ -89,7 +89,6 @@ static int writeUtf16LE(char[] chars, int off, int len, byte[] dest, final int d
     return dp;
 }
 ```
-�
 
 ## 3. Java String的编码
 不同版本的JDK String的实现不一样，从而导致有不同的性能表现。char是UTF-16编码，但String在JDK 9之后内部可以有LATIN1编码。
