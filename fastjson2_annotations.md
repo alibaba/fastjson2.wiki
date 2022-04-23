@@ -1,0 +1,67 @@
+# FASTJSON2提供的Annotations
+
+## 1. JSONField
+JSONField是作用在Field、Method、Parameter上的Annotation，可以用来指定序列化字段的顺序、名字、格式、是否忽略、配置JSONReader/JSONWriter的Features等。
+
+### 1.1 定制名字序列化和反序列化
+可以通过JSONField.name来配置序列化输出的字段名和反序列化是映射的字段名
+* 配置在public field上
+```java
+public class A {
+      @JSONField(name = "ID")
+      public int id;
+ }
+```
+
+* 配置在public getter/setter method上
+```java
+public class A {
+      private int id;
+ 
+      @JSONField(name = "ID")
+      public int getId() {return id;}
+      @JSONField(name = "ID")
+      public void setId(int value) {this.id = id;}
+}
+```
+
+### 1.2 配置字段输出和反序列化的格式
+在Date类型的字段，经常需要用定制的格式做序列化和反序列化，可以通过JSONField.format来做配置。
+```java
+public class VO {
+      // 配置date序列化和反序列使用yyyyMMdd日期格式
+      @JSONField(format = "yyyyMMdd")
+      public Date date;
+}
+```
+
+### 1.3 忽略字段
+可以通过JSONField.serialize配置该字段是否要序列化，通过JSONField.deserialize配置该字段是否需要反序列化。
+
+* 配置序列化反序列化忽略特定字段
+```java
+public class VO {
+      @JSONField(serialize = false)
+      public Date date;
+}
+```
+
+* 配置反序列化忽略特定字段
+```
+public class VO {
+      @JSONField(deserialize = false)
+      public Date date;
+}
+```
+
+### 1.4 配置字段的序列化输出的的顺序
+可以通过JSONField.ordinal来配置序列化输出的顺序
+```java
+public static class FloorV2 implements Area {
+      @JSONField(ordinal = 1)
+      public String type;
+
+      @JSONField(ordinal = 2)
+      public String templateId;
+    }
+```
