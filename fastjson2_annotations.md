@@ -57,11 +57,11 @@ public class VO {
 ### 1.4 配置字段的序列化输出的的顺序
 可以通过JSONField.ordinal来配置序列化输出的顺序
 ```java
-public static class FloorV2 implements Area {
+public static class VO {
       @JSONField(ordinal = 1)
       public String type;
 
       @JSONField(ordinal = 2)
       public String templateId;
-    }
+}
 ```
