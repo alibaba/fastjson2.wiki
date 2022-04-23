@@ -65,3 +65,24 @@ public static class VO {
       public String templateId;
 }
 ```
+
+## 2. JSONType
+JSONType是配置在Class/Interface上的Annotation，可以配置改类型的所有字段的NamingStrategy、序列化和反序列化忽略的字段、JSONReader/JSONWriter的Features等。
+
+### 2.1 配置序列化和反序列化忽略的字段
+在下面的例子中，序列化输出只包括id1，忽略id2和id2
+```java
+@JSONType(ignores = {"id2", "id3"})
+public static class Bean {
+    public int getId() {
+        return 101;
+    }
+    public int getId2() {
+        return 102;
+    }
+    public int getId3() {
+        return 103;
+    }
+}
+```
+
