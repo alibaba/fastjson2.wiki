@@ -1,24 +1,19 @@
 # 1. Eishay测试
 ```
                                    create     ser   deser   total   size  +dfl
-jsonb-array/fastjson2/databind         49     374     328     702    228   145
-colfer                                 43     320     384     704    238   148
-kryo-manual                            54     489     519    1008    211   131
-wobly                                  36     705     530    1234    251   151
-jsonb/fastjson2/databind               52     552     709    1261    336   232
-java-manual                            52     732     593    1325    255   147
-json-array/fastjson2/databind          49     584     747    1331    276   160
-json/fastjson2/databind                49     636     985    1621    451   238
-msgpack/databind                       53     782    1111    1894    233   146
-protobuf                              114    1204     722    1926    239   149
-hessian                                53    3085    4772    7857    501   313
-json/gson/databind                     57    4603    4383    8986    486   259
-bson/jackson/databind                  56    4259    4977    9236    506   286
-bson/mongodb/manual                    54    2784    7026    9810    495   278
-java-built-in-serializer               52    4964   26468   31431    889   514
-java-built-in                          55    5009   26920   31929    889   514
-json/json-lib/databind                 53   22759   68061   90820    485   263
+                                   create     ser   deser   total   size  +dfl
+json-array/fastjson/databind           30     455     414     869    284   171
+protobuf                              159     601     319     919    242   152
+cbor/jackson+afterburner/databind      29     565     753    1318    398   251
+json/fastjson/databind                 29     659     707    1366    489   271
+json/jackson+afterburner/databind      28     663     837    1500    488   271
+cbor/jackson/databind                  30     587    1040    1628    398   251
+json/jackson/databind                  29     697    1099    1796    488   271
+json/gson/databind                     28    2091    1803    3893    489   268
+hessian                                29    2062    2619    4681    504   319
+java-built-in                          29    2815   15730   18545    892   520
 ```
+* 测试代码 https://github.com/wenshao/jvm-serializers
 
 # 2. 直接JMH性能测试比较
 ## 2.1 测试环境
