@@ -20,6 +20,7 @@ public class A {
  
       @JSONField(name = "ID")
       public int getId() {return id;}
+
       @JSONField(name = "ID")
       public void setId(int value) {this.id = id;}
 }
@@ -77,9 +78,11 @@ public static class Bean {
     public int getId() {
         return 101;
     }
+
     public int getId2() {
         return 102;
     }
+
     public int getId3() {
         return 103;
     }
