@@ -1,7 +1,6 @@
 # 1. Eishay测试
 ```
                                    create     ser   deser   total   size  +dfl
-                                   create     ser   deser   total   size  +dfl
 json-array/fastjson/databind           30     455     414     869    284   171
 protobuf                              159     601     319     919    242   152
 cbor/jackson+afterburner/databind      29     565     753    1318    398   251
