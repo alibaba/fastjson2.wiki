@@ -67,6 +67,28 @@ public static class VO {
 }
 ```
 
+### 1.5 配置序列化Features
+可以通过JSONField.serializeFeatures来指定序列化的Feature
+```java
+import com.alibaba.fastjson2.JSON;
+import com.alibaba.fastjson2.JSONWriter.Feature;
+import org.junit.jupiter.api.Test;
+
+
+@Test
+public void test() {
+    Bean bean = new Bean();
+    bean.id = 100;
+
+    assertEquals("{\"id\":\"100\"}", JSON.toJSONString(bean));
+}
+
+public static class Bean {
+    @JSONField(serializeFeatures = Feature.WriteNonStringValueAsString)
+    public int id;
+}
+```
+
 ## 2. JSONType
 JSONType是配置在Class/Interface上的Annotation，可以配置改类型的所有字段的NamingStrategy、序列化和反序列化忽略的字段、JSONReader/JSONWriter的Features等。
 
