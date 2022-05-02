@@ -12,8 +12,10 @@ public interface ObjectWriter<T> {
 ```
 
 ## 1.2 实现ObjectWriter举例
-```
+```java
 class InetAddressWriter implements ObjectWriter {
+    InetAddressWriter INSTANCE = new InetAddressWriter();
+
     @Override
     public void write(JSONWriter jsonWriter, Object object, Object fieldName, Type fieldType, long features) {
         if (object == null) {
@@ -26,4 +28,11 @@ class InetAddressWriter implements ObjectWriter {
         jsonWriter.writeString(address.getHostName());
     }
 }
+```
+
+## 1.3 注册Writer
+```java
+JSON.register(InetAddress.class, InetAddressWriter.INSTANCE);
+JSON.register(Inet4Address.class, InetAddressWriter.INSTANCE);
+JSON.register(Inet6Address.class, InetAddressWriter.INSTANCE);
 ```
