@@ -28,4 +28,7 @@ JSON.mixIn(Product.class, ProductMixin.class);
 Product product = new Product();
 product.name = "DataWorks";
 assertEquals("{\"productName\":\"DataWorks\"}", JSON.toJSONString(product));
+
+Product productParsed = JSON.parseObject("{\"productName\":\"DataWorks\"}", Product.class);
+assertEquals("DataWorks", productParsed.name);
 ```
