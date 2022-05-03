@@ -112,5 +112,5 @@ public static class Bean {
 ```
 
 # 3. 基于mixin机制注入Annotation
-
-https://github.com/alibaba/fastjson2/wiki/mixin_cn
+当你需要定制化序列化一些LIB里面的类，你无法修改这些类的代码，你可以使用FASTJSON2的Minxin功能注入Annotation。
+详细介绍参考这里： https://github.com/alibaba/fastjson2/wiki/mixin_cn
