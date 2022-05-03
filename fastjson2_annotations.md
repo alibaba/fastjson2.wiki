@@ -111,3 +111,6 @@ public static class Bean {
 }
 ```
 
+# 3. 基于mixin机制注入Annotation
+
+https://github.com/alibaba/fastjson2/wiki/mixin_cn
