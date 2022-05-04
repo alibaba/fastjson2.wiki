@@ -18,6 +18,13 @@ Bean bean = ...;
 String jsonString = JSON.toJSONString(bean, JSONWriter.Feature.WriteClassName);
 ```
 
+很多时候，root对象是可以知道类型的，里面的对象字段是基类或者不确定类型，这个时候不输出root对象的类型信息，可以减少序列化结果的大小，也能提升反序列化的性能。
+```java
+Bean bean = ...;
+String jsonString = JSON.toJSONString(bean, JSONWriter.Feature.WriteClassName, JSONWriter.Feature.NotWriteRootClassName);
+```
+
+
 ### 3.2 反序列化打开AutoType功能支持自动类型
 ```java
 Bean bean = (Bean) JSON.parseObject(jsonString, Object.class, JSONReader.Feature.SupportAutoType);pa
