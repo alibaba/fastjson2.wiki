@@ -31,3 +31,8 @@ Bean bean = (Bean) JSON.parseObject(jsonString, Object.class, JSONReader.Feature
 
 ```
 
+## 4. 配置safeMode
+### 4.1 JVM启动参数配置
+```
+-Dfastjson.parser.safeMode=true
+```
