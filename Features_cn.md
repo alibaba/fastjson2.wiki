@@ -50,3 +50,27 @@ class Model {
 | UseBigDecimalForDoubles | 默认配置会使用BigDecimal来parse小数，打开后会使用Double |
 | ErrorOnEnumNotMatch | 默认Enum的name不匹配时会忽略，打开后不匹配会抛异常 |
 
+# 5. JSONWrier.Feature介绍
+|  JSONWrier.Feature |  介绍 |
+| --- | --- |
+|  FieldBased |  基于字段反序列化，如果不配置，会默认基于public的field和getter方法序列化。配置后，会基于非static的field（包括private）做反序列化。|
+|  IgnoreNoneSerializable |  序列化忽略非Serializable类型的字段 |
+| BeanToArray | 将对象序列为[101,"XX"]这样的数组格式，这样的格式会更小 |
+| WriteNulls| 序列化输出空值字段 |
+| BrowserCompatible | 在大范围超过JavaScript支持的整数，输出为字符串格式 |
+| NullAsDefaultValue | 将空置输出为缺省值，Number类型的null都输出为0，String类型的null输出为""，数组和Collection类型的输出为[] |
+| WriteBooleanAsNumber | 将true输出为1，false输出为0 |
+| WriteNonStringValueAsString | 将非String类型的值输出为String，不包括对象和数据类型 |
+| WriteClassName | 序列化时输出类型信息 |
+| NotWriteRootClassName | 打开WriteClassName的同时，不输出根对象的类型信息 |
+| NotWriteHashMapArrayListClassName | 打开WriteClassName的同时，不输出类型为HashMap/ArrayList类型对象的类型信息，反序列结合UseNativeObject使用，能节省序列化结果的大小 |
+| NotWriteDefaultValue | 当字段的值为缺省值时，不输出，这个能节省序列化后结果的大小 |
+| WriteEnumsUsingName | 序列化enum使用name |
+| WriteEnumUsingToString | 序列化enum使用toString方法 |
+| IgnoreErrorGetter | 忽略setter方法的错误 |
+| PrettyFormat | 格式化输出 |
+| ReferenceDetection | 打开引用检测，这个缺省是关闭的，和fastjson 1.x不一致 |
+| WriteNameAsSymbol | 将字段名按照symbol输出，这个仅在JSONB下起作用 |
+| WriteBigDecimalAsPlain | 序列化BigDecimal使用toPlainString，避免科学计数法 |
+
+
