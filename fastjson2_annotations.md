@@ -68,7 +68,7 @@ public static class VO {
 ```
 
 ### 1.5 配置序列化Features
-可以通过JSONField.serializeFeatures来指定序列化的Feature
+可以通过JSONField.serializeFeatures来指定序列化的Feature。更多配置Features参考 https://github.com/alibaba/fastjson2/wiki/Features_cn
 ```java
 import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.JSONWriter.Feature;
