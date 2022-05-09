@@ -23,7 +23,7 @@ JSON.parseObject(jsonStr, JSONReader.Feature.UseBigDecimalForDoubles); // 将小
 
 # 3. 在JSONField和JSONType上配置features
 
-```
+```java
 class Model {
     @JSONField(serializeFeatures = JSONWriter.Feature.BrowserCompatible)
     public long value;
