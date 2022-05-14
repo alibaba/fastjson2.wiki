@@ -28,7 +28,7 @@ https://repo1.maven.org/maven2/com/alibaba/fastjson2/fastjson2/
 </dependency>
 ```
 
-## 2.2 常用类和方法
+## 2.3 常用类和方法
 在fastjson 2.0中，package和1.x不一样，是com.alibaba.fastjson2。如果你之前用的是fastjson1，大多数情况直接更包名就即可。
 ```java
 package com.alibaba.fastjson2;
@@ -211,8 +211,11 @@ Object result = path.extract(parser);
 ```
 
 
-
-
+## 7. 定制序列化
+1. Feature介绍 https://github.com/alibaba/fastjson2/wiki/Features_cn
+2. Annotation介绍 https://github.com/alibaba/fastjson2/wiki/fastjson2_annotations
+3. 使用Mixin注入Anntation定制序列化和反序列化 https://github.com/alibaba/fastjson2/wiki/mixin_cn
+4. 实现ObjectWriter和ObjectReader实现定制序列化和反序列化 https://github.com/alibaba/fastjson2/wiki/register_custom_reader_writer_cn
 
 
 
