@@ -679,4 +679,4 @@ public String formatYYYYMMDD(Calendar calendar) throws Throwable {
 ```
 
 # 8. 重要提醒
-上面这些技巧都不是给新手使用的，使用不当都会容易导致BUG，如果你没彻底搞懂，就不要用！
+上面这些技巧都不是给新手使用的，使用不当会容易导致BUG，如果你没彻底搞懂，就不要用！
