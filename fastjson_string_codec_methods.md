@@ -630,22 +630,23 @@ JDK8和之前的版本不同，通过byte[]构造String无论是ASCII编码或�
 
 如下的方法格式化日期为字符串，性能就会非常好。
 ```java
-@Test
 public String formatYYYYMMDD(Calendar calendar) throws Throwable {
     int year = calendar.get(Calendar.YEAR);
     int month = calendar.get(Calendar.MONTH) + 1;
     int dayOfMonth = calendar.get(Calendar.DAY_OF_MONTH);
 
-    if (if (JDKUtils.JVM_VERSION >= 9) {
-        byte[] bytes = new byte[8];
-        bytes[0] = (byte) (year / 1000 + '0');
-        bytes[1] = (byte) ((year / 100) % 10 + '0');
-        bytes[2] = (byte) ((year / 10) % 10 + '0');
-        bytes[3] = (byte) (year % 10 + '0');
-        bytes[4] = (byte) (month / 10 + '0');
-        bytes[5] = (byte) (month % 10 + '0');
-        bytes[6] = (byte) (dayOfMonth / 10 + '0');
-        bytes[7] = (byte) (dayOfMonth % 10 + '0');
+    
+    byte y0 = (byte) (year / 1000 + '0');
+    byte y1 = (byte) ((year / 100) % 10 + '0');
+    byte y2 = (byte) ((year / 10) % 10 + '0');
+    byte y3 = (byte) (year % 10 + '0');
+    byte m0 = (byte) (month / 10 + '0');
+    byte m1 = (byte) (month % 10 + '0');
+    byte d0 = (byte) (dayOfMonth / 10 + '0');
+    byte d1 = (byte) (dayOfMonth % 10 + '0');
+
+    if (JDKUtils.JVM_VERSION >= 9) {
+        byte[] bytes = new byte[] {y0, y1, y2, y3, m0, m1, d0, d1};
 
         if (JDKUtils.JVM_VERSION == 17) {
             return JDKUtils.getStringCreatorJDK17().apply(bytes, StandardCharsets.US_ASCII);
@@ -658,15 +659,16 @@ public String formatYYYYMMDD(Calendar calendar) throws Throwable {
         return new String(bytes, StandardCharsets.US_ASCII);
     }
 
-    char[] chars = new char[8];
-    chars[0] = (char) (year / 1000 + '0');
-    chars[1] = (char) ((year / 100) % 10 + '0');
-    chars[2] = (char) ((year / 10) % 10 + '0');
-    chars[3] = (char) (year % 10 + '0');
-    chars[4] = (char) (month / 10 + '0');
-    chars[5] = (char) (month % 10 + '0');
-    chars[6] = (char) (dayOfMonth / 10 + '0');
-    chars[7] = (char) (dayOfMonth % 10 + '0');
+    char[] chars = new char[]{
+            (char) y0, 
+            (char) y1, 
+            (char) y2, 
+            (char) y3, 
+            (char) m0,
+            (char) m1, 
+            (char) d0, 
+            (char) d1
+    };
 
     if (JDKUtils.JVM_VERSION == 8) {
         return JDKUtils.getStringCreatorJDK8().apply(chars, true);
