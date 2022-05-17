@@ -6,7 +6,7 @@
 * LATIN1 只能保存ASCII字符，又称ISO-8859-1。
 * UTF-8 变长字节编码，一个字符需要使用1个、2个或者3个byte表示。由于中文通常需要3个字节表示，中文场景UTF-8编码通常需要更多的空间，替代的方案是GBK/GB2312/GB18030。
 * UTF-16 2个字节，一个字符需要使用2个byte表示，又称UCS-2 (2-byte Universal Character Set)。根据大小端的区分，UTF-16有两种形式，UTF-16BE和UTF-16LE，缺省UTF-16指UTF-16BE。Java语言中的char是UTF-16LE编码。
-* GB18030 变长字节编码，一个字符需要使用1个、2个或者3个byte表示。类似UTF8，但中文只需要2个字符，在国际不通用。
+* GB18030 变长字节编码，一个字符需要使用1个、2个或者3个byte表示。类似UTF8，中文只需要2个字符，表示中文更省字节大小，缺点是在国际上不通用。
 
 | 编码 | LATIN1 | UTF8 | UTF16 | GB18030 |
 | --- | --- | --- | --- | --- |
@@ -74,7 +74,7 @@ static int encodeUTF8(char[] utf16, int off, int len, byte[] dest, int dp) {
 }
 ```
 
-相关代码地址： https://github.com/alibaba/fastjson2/blob/2.0.1/core/src/main/java/com/alibaba/fastjson2/util/IOUtils.java
+相关代码地址： https://github.com/alibaba/fastjson2/blob/2.0.3/core/src/main/java/com/alibaba/fastjson2/util/IOUtils.java
 
 由于Java中char是UTF-16LE编码，如果需要将char[]转换为UTF-16LE编码的byte[]时，可以使用sun.misc.Unsafe#copyMemory方法快速拷贝。比如：
 ```java
@@ -101,7 +101,7 @@ static class String {
     final int count;
 }
 ```
-在Java 6之前，String.subString方法产生的String对象和原来String对象公用一个char[]，这会导致引用subString会导致一个较大的char[]被引用而无法被GC回收。于是使得很多库都会针对JDK 6及以下版本避免使用subString方法。
+在Java 6之前，String.subString方法产生的String对象和原来String对象共用一个char[] value，这会导致subString方法返回的String的char[]被引用而无法被GC回收。于是使得很多库都会针对JDK 6及以下版本避免使用subString方法。
 
 ### 3.2. JDK 7/8的String实现
 ```java
@@ -121,12 +121,13 @@ static class String {
     static final byte UTF16  = 1;
 }
 ```
-JDK 9之后，value类型从char[]变成byte[]，增加了一个字段code，如果字符全部是ASCII字符，使用value使用LATIN编码；如果存在任何一个非ASCII字符，则用UTF16编码。这种混合编码的方式，使得英文场景占更少的内存。缺点是导致Java 9的String API性能可能不如JDK 8，有些场景下降10%。
+JDK 9之后，value类型从char[]变成byte[]，增加了一个字段code，如果字符全部是ASCII字符，使用value使用LATIN编码；如果存在任何一个非ASCII字符，则用UTF16编码。这种混合编码的方式，使得英文场景占更少的内存。缺点是导致Java 9的String API性能可能不如JDK 8，特别是传入char[]构造字符串，会被做压缩为latin编码的byte[]，有些场景会下降10%。
 
 
 ## 4. 快速构造字符串的方法
 为了实现字符串是不可变特性，构造字符串的时候，会有拷贝的过程，如果要提升构造字符串的开销，就要避免这样的拷贝。
 
+比如如下是JDK8的String的一个构造函数的实现
 ```java
 public final class String {
     public String(char value[]) {
@@ -134,6 +135,17 @@ public final class String {
     }
 }
 ```
+
+在JDK8中，有一个构造函数是不做拷贝的，但这个方法不是public，需要用一个技巧实现MethodHandles.Lookup & LambdaMetafactory绑定反射来调用，文章后面有介绍这个技巧的代码。
+```java
+public final class String {
+    String(char[] value, boolean share) {
+        // assert share : "unshared not supported";
+        this.value = value;
+    }
+}
+```
+
 
 快速构造字符的方法有三种：
 
@@ -153,9 +165,11 @@ StringCreateBenchmark.newString   thrpt    5  140883.533 ±  2217.773  ops/ms
 在JDK 9之后，对全部是ASCII字符的场景，直接构造能达到更好的效果。
 
 ### 4.1 基于MethodHandles.Lookup & LambdaMetafactory绑定反射的快速构造字符串的方法
-* 相关代码地址 https://github.com/alibaba/fastjson2/blob/2.0.1/core/src/main/java/com/alibaba/fastjson2/util/JDKUtils.java
+* 相关代码地址 https://github.com/alibaba/fastjson2/blob/2.0.3/core/src/main/java/com/alibaba/fastjson2/util/JDKUtils.java
 
 #### 4.1.1 JDK8快速构造字符串
+
+MethodHandles.Lookup & LambdaMetafactory要绑定非public的方法，需要特别构造一个TRUSTED的MethodHandles。
 ```java
     public static BiFunction<char[], Boolean, String> getStringCreatorJDK8() throws Throwable {
         Constructor<MethodHandles.Lookup> constructor = MethodHandles.Lookup.class.getDeclaredConstructor(Class.class, int.class);
@@ -274,7 +288,7 @@ if (JDKUtils.JVM_VERSION == 17) {
 ```
 
 ### 4.2 基于JavaLangAccess快速构造
-通过SharedSecrets提供的JavaLangAccess，也可以不拷贝构造字符串，但是这个比较麻烦，JDK 8/11/17的API都不一样，对一套代码兼容不同的JDK版本不方便，不建议使用。
+通过SharedSecrets提供的JavaLangAccess，也可以不拷贝构造字符串，但是这个比较麻烦，JDK 8/11/17的API都不一样，不同的JDK所在包名的方法都有所不同，对一套代码兼容不同的JDK版本不方便，不建议使用。
 ```java
 JavaLangAccess javaLangAccess = SharedSecrets.getJavaLangAccess();
 javaLangAccess.newStringNoRepl(b, StandardCharsets.US_ASCII);
@@ -298,7 +312,13 @@ static {
 Object str = UNSAFE.allocateInstance(String.class);
 UNSAFE.putObject(str, valueOffset, chars);
 ```
-注意：在JDK 9之后，实现略有不同。
+注意：在JDK 9之后，实现是不同，比如:
+
+```java
+Object str = UNSAFE.allocateInstance(String.class);
+UNSAFE.putByte(str, coderOffset, (byte) 0);
+UNSAFE.putObject(str, valueOffset, (byte[]) bytes);
+```
 
 
 ## 5. 快速遍历字符串的办法
@@ -606,10 +626,55 @@ if (coder == 0) {
 
 
 ## 7. decodeUTF8性能
-JDK8和之前的版本不同，new String性能非常好，直接使用就很好了。当然你有一个长度刚好的bytes数组，而且是ASCII编码，还是可以通过上面第4点的方法快速构造字符串
-```java
-new String(utf8Bytes, 0, utf8Bytes.length, StandardCharsets.UTF_8);
+JDK8和之前的版本不同，通过byte[]构造String无论是ASCII编码或者UTF8性能都非常好，直接使用就很好了。当然你有一个长度刚好的bytes数组，而且是ASCII编码，还是可以通过上面第4点的方法快速构造字符串，可以减少一次拷贝。
 
-new String(asciiBytes, 0, asciiBytes.length, StandardCharsets.US_ASCII);
+如下的方法格式化日期为字符串，性能就会非常好。
+```java
+@Test
+public String formatYYYYMMDD(Calendar calendar) throws Throwable {
+    int year = calendar.get(Calendar.YEAR);
+    int month = calendar.get(Calendar.MONTH) + 1;
+    int dayOfMonth = calendar.get(Calendar.DAY_OF_MONTH);
+
+    if (if (JDKUtils.JVM_VERSION >= 9) {
+        byte[] bytes = new byte[8];
+        bytes[0] = (byte) (year / 1000 + '0');
+        bytes[1] = (byte) ((year / 100) % 10 + '0');
+        bytes[2] = (byte) ((year / 10) % 10 + '0');
+        bytes[3] = (byte) (year % 10 + '0');
+        bytes[4] = (byte) (month / 10 + '0');
+        bytes[5] = (byte) (month % 10 + '0');
+        bytes[6] = (byte) (dayOfMonth / 10 + '0');
+        bytes[7] = (byte) (dayOfMonth % 10 + '0');
+
+        if (JDKUtils.JVM_VERSION == 17) {
+            return JDKUtils.getStringCreatorJDK17().apply(bytes, StandardCharsets.US_ASCII);
+        }
+
+        if (JDKUtils.JVM_VERSION <= 11) {
+            return JDKUtils.getStringCreatorJDK11().apply(bytes);
+        }
+
+        return new String(bytes, StandardCharsets.US_ASCII);
+    }
+
+    char[] chars = new char[8];
+    chars[0] = (char) (year / 1000 + '0');
+    chars[1] = (char) ((year / 100) % 10 + '0');
+    chars[2] = (char) ((year / 10) % 10 + '0');
+    chars[3] = (char) (year % 10 + '0');
+    chars[4] = (char) (month / 10 + '0');
+    chars[5] = (char) (month % 10 + '0');
+    chars[6] = (char) (dayOfMonth / 10 + '0');
+    chars[7] = (char) (dayOfMonth % 10 + '0');
+
+    if (JDKUtils.JVM_VERSION == 8) {
+        return JDKUtils.getStringCreatorJDK8().apply(chars, true);
+    }
+
+    return new String(chars);
+}
 ```
 
+# 8. 重要提醒
+上面这些技巧都不是给新手使用的，使用不当都会容易导致BUG，如果你没彻底搞懂，就不要用！
