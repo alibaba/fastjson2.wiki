@@ -61,6 +61,15 @@ public static class Point {
 2.0.4版本后，可以在Annotation JSONField上配置schema校验输入的json数据
 
 ```java
+public static class Point1 {
+    @JSONField(schema = "{'minimum':-180,'maximum':180}")
+    public double longitude;
+
+
+    @JSONField(schema = "{'minimum':-90,'maximum':90}")
+    public double latitude;
+}
+
 @Test
 public void test1() {
     // parseObject 校验通过
@@ -81,8 +90,14 @@ public void test1() {
                     .to(Point1.class)
     );
 }
+```
 
-public static class Point1 {
+## 3. 在JSONType上配置schema
+2.0.4版本后，可以在Annotation JSONType上配置schema校验输入的json数据
+
+```java
+@JSONType(schema = "{'properties':{'longitude':{'type':'number','minimum':-180,'maximum':180},'latitude':{'type':'number','minimum':-90,'maximum':90}}}")
+public static class Point2 {
     @JSONField(schema = "{'minimum':-180,'maximum':180}")
     public double longitude;
 
@@ -90,12 +105,7 @@ public static class Point1 {
     @JSONField(schema = "{'minimum':-90,'maximum':90}")
     public double latitude;
 }
-```
 
-## 3. 在JSONType上配置schema
-2.0.4版本后，可以在Annotation JSONType上配置schema校验输入的json数据
-
-```java
 @Test
 public void test2() {
     // parseObject 校验通过
@@ -115,15 +125,5 @@ public void test2() {
             JSONObject.of("longitude", 220.1552, "latitude", 30.2741)
                     .to(Point2.class)
     );
-}
-
-@JSONType(schema = "{'properties':{'longitude':{'type':'number','minimum':-180,'maximum':180},'latitude':{'type':'number','minimum':-90,'maximum':90}}}")
-public static class Point2 {
-    @JSONField(schema = "{'minimum':-180,'maximum':180}")
-    public double longitude;
-
-
-    @JSONField(schema = "{'minimum':-90,'maximum':90}")
-    public double latitude;
 }
 ```
