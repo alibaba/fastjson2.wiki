@@ -185,29 +185,29 @@ StringCreateBenchmark.newString   thrpt    5  140883.533 ±  2217.773  ops/ms
 MethodHandles.Lookup & LambdaMetafactory要绑定非public的方法，需要特别构造一个TRUSTED的MethodHandles。
 
 ```java
-    public static BiFunction<char[], Boolean, String> getStringCreatorJDK8() throws Throwable {
-        Constructor<MethodHandles.Lookup> constructor = MethodHandles.Lookup.class.getDeclaredConstructor(Class.class, int.class);
-        constructor.setAccessible(true);
-        MethodHandles lookup = constructor.newInstance(
-                 String.class
-                 , -1 // Lookup.TRUSTED
-            );
-        MethodHandles.Lookup caller = lookup.in(String.class);
-
-        MethodHandle handle = caller.findConstructor(
-                String.class, MethodType.methodType(void.class, char[].class, boolean.class)
+public static BiFunction<char[], Boolean, String> getStringCreatorJDK8() throws Throwable {
+    Constructor<MethodHandles.Lookup> constructor = MethodHandles.Lookup.class.getDeclaredConstructor(Class.class, int.class);
+    constructor.setAccessible(true);
+    MethodHandles lookup = constructor.newInstance(
+             String.class
+             , -1 // Lookup.TRUSTED
         );
+    MethodHandles.Lookup caller = lookup.in(String.class);
 
-        CallSite callSite = LambdaMetafactory.metafactory(
-                caller
-                , "apply"
-                , MethodType.methodType(BiFunction.class)
-                , handle.type().generic()
-                , handle
-                , handle.type()
-        );
-        return (BiFunction) callSite.getTarget().invokeExact();
-    }
+    MethodHandle handle = caller.findConstructor(
+            String.class, MethodType.methodType(void.class, char[].class, boolean.class)
+    );
+
+    CallSite callSite = LambdaMetafactory.metafactory(
+            caller
+            , "apply"
+            , MethodType.methodType(BiFunction.class)
+            , handle.type().generic()
+            , handle
+            , handle.type()
+    );
+    return (BiFunction) callSite.getTarget().invokeExact();
+}
 ```
 
 ```java
@@ -223,29 +223,29 @@ if (JDKUtils.JVM_VERSION == 8) {
 #### 4.1.2 JDK 11快速构造字符串的方法
 
 ```java
-    public static ToIntFunction<String> getStringCode11() throws Throwable {
-        Constructor<MethodHandles.Lookup> constructor = MethodHandles.Lookup.class.getDeclaredConstructor(Class.class, int.class);
-        constructor.setAccessible(true);
-        MethodHandles.Lookup lookup = constructor.newInstance(
-                String.class
-                , -1 // Lookup.TRUSTED
-        );
+public static ToIntFunction<String> getStringCode11() throws Throwable {
+    Constructor<MethodHandles.Lookup> constructor = MethodHandles.Lookup.class.getDeclaredConstructor(Class.class, int.class);
+    constructor.setAccessible(true);
+    MethodHandles.Lookup lookup = constructor.newInstance(
+            String.class
+            , -1 // Lookup.TRUSTED
+    );
 
-        MethodHandles.Lookup caller = lookup.in(String.class);
-        MethodHandle handle = caller.findVirtual(
-                String.class, "coder", MethodType.methodType(byte.class)
-        );
+    MethodHandles.Lookup caller = lookup.in(String.class);
+    MethodHandle handle = caller.findVirtual(
+            String.class, "coder", MethodType.methodType(byte.class)
+    );
 
-        CallSite callSite = LambdaMetafactory.metafactory(
-                caller
-                , "applyAsInt"
-                , MethodType.methodType(ToIntFunction.class)
-                , MethodType.methodType(int.class, Object.class)
-                , handle
-                , handle.type()
-        );
-        return (ToIntFunction<String>) callSite.getTarget().invokeExact();
-    }
+    CallSite callSite = LambdaMetafactory.metafactory(
+            caller
+            , "applyAsInt"
+            , MethodType.methodType(ToIntFunction.class)
+            , MethodType.methodType(int.class, Object.class)
+            , handle
+            , handle.type()
+    );
+    return (ToIntFunction<String>) callSite.getTarget().invokeExact();
+}
 ```
 
 ```java
