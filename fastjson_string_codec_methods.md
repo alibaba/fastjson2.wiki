@@ -712,7 +712,7 @@ public static int encodeUTF8(byte[] src, int offset, int len, byte[] dst, int dp
 
 ```java
 byte coder = UNSAFE.getObject(str, coderFieldOffset);
-byte[] value = UNSAFE.getObject(str, coderFieldOffset);
+byte[] value = UNSAFE.getObject(str, valueFieldOffset);
 
 if (coder == 0) {
     // ascii arraycopy
