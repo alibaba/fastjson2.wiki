@@ -97,19 +97,33 @@ public static class Point1 {
 
 ```java
 @Test
-public void test26() {
-    JSON.parseObject("{}", Bean26.class);
-    JSON.parseObject("{\"id\":123}", Bean26.class);
-    JSON.parseObject("{\"name\":\"xxx\"}", Bean26.class);
+public void test2() {
+    // parseObject 校验通过
+    JSON.parseObject("{\"longitude\":120.1552,\"latitude\":30.2741}", Point2.class);
 
-    assertThrows(JSONSchemaValidException.class,
-            () -> JSON.parseObject("{\"id\":\"123\", \"name\":\"xx\"}", Bean26.class)
+    // JSONObject to JavaObject，校验通过
+    JSONObject.of("longitude", 120.1552, "latitude", 30.2741)
+            .to(Point2.class);
+
+    // parseObject 校验失败，longitude超过最大值
+    assertThrows(JSONSchemaValidException.class, () ->
+            JSON.parseObject("{\"longitude\":220.1552,\"latitude\":30.2741}", Point2.class)
+    );
+
+    // 校验JSONObject失败，longitude超过最大值
+    assertThrows(JSONSchemaValidException.class, () ->
+            JSONObject.of("longitude", 220.1552, "latitude", 30.2741)
+                    .to(Point2.class)
     );
 }
 
-@JSONType(schema = "{'maxProperties':1}")
-public static class Bean26 {
-    public Integer id;
-    public String name;
+@JSONType(schema = "{'properties':{'longitude':{'type':'number','minimum':-180,'maximum':180},'latitude':{'type':'number','minimum':-90,'maximum':90}}}")
+public static class Point2 {
+    @JSONField(schema = "{'minimum':-180,'maximum':180}")
+    public double longitude;
+
+
+    @JSONField(schema = "{'minimum':-90,'maximum':90}")
+    public double latitude;
 }
 ```
