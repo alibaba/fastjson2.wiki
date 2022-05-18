@@ -269,30 +269,30 @@ if (JDKUtils.JVM_VERSION == 11) {
 ```
 
 ```java
-    public static BiFunction<byte[], Charset, String> getStringCreatorJDK17() throws Throwable {
-        Constructor<MethodHandles.Lookup> constructor = MethodHandles.Lookup.class.getDeclaredConstructor(Class.class, Class.class, int.class);
-        constructor.setAccessible(true);
-        MethodHandles.Lookup lookup = constructor.newInstance(
-                String.class
-                , null
-                , -1 // Lookup.TRUSTED
-        );
+public static BiFunction<byte[], Charset, String> getStringCreatorJDK17() throws Throwable {
+    Constructor<MethodHandles.Lookup> constructor = MethodHandles.Lookup.class.getDeclaredConstructor(Class.class, Class.class, int.class);
+    constructor.setAccessible(true);
+    MethodHandles.Lookup lookup = constructor.newInstance(
+            String.class
+            , null
+            , -1 // Lookup.TRUSTED
+    );
 
-        MethodHandles.Lookup caller = lookup.in(String.class);
-        MethodHandle handle = caller.findStatic(
-                String.class, "newStringNoRepl1", MethodType.methodType(String.class, byte[].class, Charset.class)
-        );
+    MethodHandles.Lookup caller = lookup.in(String.class);
+    MethodHandle handle = caller.findStatic(
+            String.class, "newStringNoRepl1", MethodType.methodType(String.class, byte[].class, Charset.class)
+    );
 
-        CallSite callSite = LambdaMetafactory.metafactory(
-                caller
-                , "apply"
-                , MethodType.methodType(BiFunction.class)
-                , handle.type().generic()
-                , handle
-                , handle.type()
-        );
-        return (BiFunction<byte[], Charset, String>) callSite.getTarget().invokeExact();
-    }
+    CallSite callSite = LambdaMetafactory.metafactory(
+            caller
+            , "apply"
+            , MethodType.methodType(BiFunction.class)
+            , handle.type().generic()
+            , handle
+            , handle.type()
+    );
+    return (BiFunction<byte[], Charset, String>) callSite.getTarget().invokeExact();
+}
 ```
 
 ```java
