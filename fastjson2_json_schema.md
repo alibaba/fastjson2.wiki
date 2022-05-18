@@ -5,43 +5,46 @@
 ## 1. 通过构造JSONSchema对象直接校验
 
 ```java
-// 定义必须包含longitude和latitude两个属性，其中longitude的取值范围是[-180 ~ 180]，latitude的取值范围是[-90, 90]
-JSONSchema schema = JSONSchema.of("{\n" +
-        "  \"type\": \"object\",\n" +
-        "  \"properties\": {\n" +
-        "    \"longitude\": { \"type\": \"number\", \"minimum\":-180, \"maximum\":180},\n" +
-        "    \"latitude\": { \"type\": \"number\", \"minimum\":-90, \"maximum\":90},\n" +
-        "  },\n" +
-        "  \"required\": [\"longitude\", \"latitude\"]\n" +
-        "}");
+@Test
+public void test() {
+    // 定义必须包含longitude和latitude两个属性，其中longitude的取值范围是[-180 ~ 180]，latitude的取值范围是[-90, 90]
+    JSONSchema schema = JSONSchema.of("{\n" +
+            "  \"type\": \"object\",\n" +
+            "  \"properties\": {\n" +
+            "    \"longitude\": { \"type\": \"number\", \"minimum\":-180, \"maximum\":180},\n" +
+            "    \"latitude\": { \"type\": \"number\", \"minimum\":-90, \"maximum\":90},\n" +
+            "  },\n" +
+            "  \"required\": [\"longitude\", \"latitude\"]\n" +
+            "}");
 
-// 校验JSONObject对象，校验通过
-assertTrue(
-        schema.isValid(
-                JSONObject.of("longitude", 120.1552, "latitude", 30.2741)
-        )
-);
+    // 校验JSONObject对象，校验通过
+    assertTrue(
+            schema.isValid(
+                    JSONObject.of("longitude", 120.1552, "latitude", 30.2741)
+            )
+    );
 
-// 校验JSONObject失败，longitude超过最大值
-assertFalse(
-        schema.isValid(
-                JSONObject.of("longitude", 220.1552, "latitude", 30.2741)
-        )
-);
+    // 校验JSONObject失败，longitude超过最大值
+    assertFalse(
+            schema.isValid(
+                    JSONObject.of("longitude", 220.1552, "latitude", 30.2741)
+            )
+    );
 
-// 校验JavaBean对象，校验通过
-assertTrue(
-        schema.isValid(
-                new Point(120.1552, 30.2741)
-        )
-);
+    // 校验JavaBean对象，校验通过
+    assertTrue(
+            schema.isValid(
+                    new Point(120.1552, 30.2741)
+            )
+    );
 
-// 校验JavaBean对象，校验失败，latitude超过最大值
-assertFalse(
-        schema.isValid(
-                new Point(120.1552, 130.2741)
-        )
-);
+    // 校验JavaBean对象，校验失败，latitude超过最大值
+    assertFalse(
+            schema.isValid(
+                    new Point(120.1552, 130.2741)
+            )
+    );
+}
 
 public static class Point {
     public final double longitude;
