@@ -28,6 +28,8 @@ UTF-16和UTF-8之间转换比较复杂，通常性能较差。
 
 如下是一个将UTF-16转换为UTF-8编码的实现，可以看出算法比较复杂，所以性能较差，这个操作也无法使用vector API做优化。
 
+关于Vector API 参考链接 : http://openjdk.java.net/jeps/0
+
 ```java
 static int encodeUTF8(char[] utf16, int off, int len, byte[] dest, int dp) {
     int sl = off + len, last_offset = sl - 1;
