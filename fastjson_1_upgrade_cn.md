@@ -4,6 +4,7 @@
 * 性能更好，具体性能数据 https://github.com/alibaba/fastjson2/wiki/fastjson_benchmark
 * 支持JDK新特性，包括JDK 14引入的Record，Lambda表达式的更原生支持，GraalVM Native-Image支持
 * 原生支持kotlin
+* 支持 JSON Schema https://github.com/alibaba/fastjson2/wiki/json_schema_cn
 * 统一文本和二进制API，在RPC、Redis场景也可以使用FASTJSON v2
 * 更安全，完全删除autoType白名单，提升安全性 https://github.com/alibaba/fastjson2/wiki/fastjson2_autotype_cn
 * 新版本会长期维护，目标为下一个时间提供高性能JSON库，提需求能更快得到响应，提BUG也更快修复
