@@ -1,222 +1,336 @@
-# 1. FASTJSON 2.0介绍
-FASTJSON 2.0是FASTJSON项目的重要升级，目标是为下一个十年提供一个高性能的JSON库，同一套API支持JSON/JSONB两种协议，JSONPath是一等公民，支持全量解析和部分解析，支持Java服务端、客户端Android、大数据场景。
+# 0. FASTJSON 2.0介绍
 
-* FASTJSON2 代码 https://github.com/alibaba/fastjson2
-* JSONB格式文档 https://github.com/alibaba/fastjson2/wiki/jsonb_format_cn
-* FASTJSON 2性能有了很大提升，具体性能数据看这里 https://github.com/alibaba/fastjson2/wiki/fastjson_benchmark
+`FASTJSON v2`是`FASTJSON`项目的重要升级，目标是为下一个十年提供一个高性能的`JSON`库。通过同一套`API`，
 
-# 2. 使用前准备
-## 2.1 Maven依赖
-在fastjson 2.0中，groupId和1.x不一样，是com.alibaba.fastjson2
+- 支持`JSON/JSONB`两种协议，`JSONPath`是一等公民。
+- 支持全量解析和部分解析。
+- 支持`Java`服务端、客户端`Android`、大数据场景。
+- 支持`Kotlin`
+- 支持 `JSON Schema` https://github.com/alibaba/fastjson2/wiki/json_schema_cn
+- 支持`Android` [(2.0.4.android)](https://repo1.maven.org/maven2/com/alibaba/fastjson2/fastjson2/2.0.4.graal/)
+- 支持`Graal Native-Image` [(2.0.4.graal)](https://repo1.maven.org/maven2/com/alibaba/fastjson2/fastjson2/2.0.4.graal/)
+
+![fastjson](docs/logo.jpg "fastjson")
+
+相关文档：
+
+- `JSONB`格式文档：  
+  https://github.com/alibaba/fastjson2/wiki/jsonb_format_cn
+- `FASTJSON v2`性能有了很大提升，具体性能数据看这里：  
+  https://github.com/alibaba/fastjson2/wiki/fastjson_benchmark
+
+# 1. 使用准备
+
+## 1.1 添加依赖
+
+在`fastjson v2`中，`groupId`和`1.x`不一样，是`com.alibaba.fastjson2`：
+
+`Maven`:
+
 ```xml
 <dependency>
-	<groupId>com.alibaba.fastjson2</groupId>
-	<artifactId>fastjson2</artifactId>
-	<version>2.0.3</version>
+    <groupId>com.alibaba.fastjson2</groupId>
+    <artifactId>fastjson2</artifactId>
+    <version>2.0.4</version>
 </dependency>
 ```
-https://repo1.maven.org/maven2/com/alibaba/fastjson2/fastjson2/
 
+`Gradle`:
 
-## 2.2
-如果原来使用fastjson 1.2.x版本，可以使用兼容包，兼容包不能保证100%兼容，请仔细测试验证，发现问题请及时反馈。
+```groovy
+dependencies {
+    implementation 'com.alibaba.fastjson2:fastjson2:2.0.4'
+}
+```
+
+可以在 [maven.org](https://search.maven.org/artifact/com.alibaba.fastjson2/fastjson2) 查看最新可用的版本。
+
+## 1.2 其他模块
+
+### `Fastjson v1`兼容模块
+
+如果原来使用`fastjson 1.2.x`版本，可以使用兼容包，兼容包不能保证100%兼容，请仔细测试验证，发现问题请及时反馈。
+
+`Maven`:
+
 ```xml
 <dependency>
-	<groupId>com.alibaba</groupId>
-	<artifactId>fastjson</artifactId>
-	<version>2.0.3</version>
+    <groupId>com.alibaba</groupId>
+    <artifactId>fastjson</artifactId>
+    <version>2.0.4</version>
 </dependency>
 ```
 
-## 2.3 常用类和方法
-在fastjson 2.0中，package和1.x不一样，是com.alibaba.fastjson2。如果你之前用的是fastjson1，大多数情况直接更包名就即可。
-```java
-package com.alibaba.fastjson2;
+`Gradle`:
 
-class JSON {
-    // 将字符串解析成JSONObject
-    static JSONObject parseObject(String str);
-    
-    // 将字符串解析成JSONArray
-    static JSONArray parseArray(String str);
-    
-    // 将字符串解析成Java对象
-    static T parseObject(byte[] utf8Bytes, Class<T> objectClass);
-
-    // 将Java对象输出成字符串
-    static String toJSONString(Object object);
-    
-    // 将Java对象输出成UTF8编码的byte[]
-    static byte[] toJSONBytes(Object object);
-}
-
-class JSONB {
-    // 将jsonb格式的byte[]解析成Java对象
-    static T parseObject(byte[] jsonbBytes, Class<T> objectClass);
-    
-    // 将Java对象输出成jsonb格式的byte[]
-    static byte[] toBytes(Object object);
-}
-
-class JSONObject {
-    Object get(String key);
-    int getIntValue(String key);
-    Integer getInteger(String key);
-    long getLongValue(String key);
-    Long getLong(String key);
-    T getObject(String key, Class<T> objectClass);
-    
-    // 将JSONObject对象转换为Java对象
-    T toJavaObject(Class<T> objectClass);
-}
-
-class JSONArray {
-    Object get(int index);
-    int getIntValue(int index);
-    Integer getInteger(int index);
-    long getLongValue(int index);
-    Long getLong(int index);
-    T getObject(int index, Class<T> objectClass);
-}
-
-class JSONPath {
-    // 构造JSONPath
-    static JSONPath of(String path);
-
-    // 根据path直接解析输入，会部分解析优化，不会全部解析
-    Object extract(JSONReader jsonReader);
-    
-    // 根据path对对象求值
-    Object eval(Object rootObject);
-}
-
-class JSONReader {
-    // 构造基于String输入的JSONReader
-    static JSONReader of(String str);
-    
-    // 构造基于utf8编码byte数组输入的JSONReader
-    static JSONReader of(byte[] utf8Bytes);
-    
-    // 构造基于char[]输入的JSONReader
-    static JSONReader of(char[] chars);
-    
-    // 构造基于json格式byte数组输入的JSONReader
-    static JSONReader ofJSONB(byte[] jsonbBytes)
+```groovy
+dependencies {
+    implementation 'com.alibaba:fastjson:2.0.4'
 }
 ```
 
-# 3. 读取JSON对象
+### `Fastjson Kotlin`集成模块
+
+如果项目使用`Kotlin`，可以使用`fastjson-kotlin`模块，使用方式上采用`kotlin`的特性。
+
+`Maven`:
+
+```xml
+<dependency>
+    <groupId>com.alibaba.fastjson2</groupId>
+    <artifactId>fastjson2-kotlin</artifactId>
+    <version>2.0.4</version>
+</dependency>
+```
+
+`Gradle`:
+
+```kotlin
+dependencies {
+    implementation("com.alibaba.fastjson2:fastjson2-kotlin:2.0.4")
+}
+```
+
+# 2 简单使用
+
+在`fastjson v2`中，`package`和`1.x`不一样，是`com.alibaba.fastjson2`。如果你之前用的是`fastjson1`，大多数情况直接更包名就即可。
+
+### 2.1 将`JSON`解析为`JSONObject`
+
+`Java`:
+
 ```java
-String str = "{\"id\":123}";
-JSONObject jsonObject = JSON.parseObject(str);
-int id = jsonObject.getIntValue("id");
+String text = "...";
+JSONObject data = JSON.parseObject(text);
+
+byte[] bytes = ...;
+JSONObject data = JSON.parseObject(bytes);
+```
+
+`Kotlin`:
+
+```kotlin
+import com.alibaba.fastjson2.*
+
+val text = ... // String
+val data = text.parseObject()
+
+val bytes = ... // ByteArray
+val data = bytes.parseObject() // JSONObject
+```
+
+### 2.2 将`JSON`解析为`JSONArray`
+
+`Java`:
+
+```java
+String text = "...";
+JSONArray data = JSON.parseArray(text);
+```
+
+`Kotlin`:
+
+```kotlin
+import com.alibaba.fastjson2.*
+
+val text = ... // String
+val data = text.parseArray() // JSONArray
+```
+
+### 2.3 将`JSON`解析为`Java`对象
+
+`Java`:
+
+```java
+String text = "...";
+User data = JSON.parseObject(text, User.class);
+```
+
+`Kotlin`:
+
+```kotlin
+import com.alibaba.fastjson2.*
+
+val text = ... // String
+val data = text.to<User>() // User
+val data = text.parseObject<User>() // User
+```
+
+### 2.4 将`Java`对象序列化为`JSON`
+
+`Java`:
+
+```java
+Object data = "...";
+String text = JSON.toJSONString(data);
+byte[] text = JSON.toJSONBytes(data);
+```
+
+`Kotlin`:
+
+```kotlin
+import com.alibaba.fastjson2.*
+
+val data = ... // Any
+val text = text.toJSONString() // String
+val bytes = text.toJSONByteArray() // ByteArray
+```
+
+### 2.5 使用`JSONObject`、`JSONArray`
+
+#### 2.5.1 获取简单属性
+
+```java
+String text = "{\"id\": 2,\"name\": \"fastjson2\"}";
+JSONObject obj = JSON.parseObject(text);
+
+int id = obj.getIntValue("id");
+String name = obj.getString("name");
 ```
 
 ```java
-String str = "[\"id\", 123]";
-JSONArray jsonArray = JSON.parseArray(str);
-String name = jsonArray.getString(0);
-int id = jsonArray.getIntValue(1);
+String text = "[2, \"fastjson2\"]";
+JSONArray array = JSON.parseArray(text);
+
+int id = array.getIntValue(0);
+String name = array.getString(1);
 ```
 
-# 4. 将JavaBean对象生成JSON
-## 4.1 将JavaBean对象生成JSON格式的字符串
+#### 2.5.2 读取`JavaBean`
+
+`Java`:
+
 ```java
-class Product {
-	public int id;
-	public String name;
+JSONArray array = ...
+JSONObject obj = ...
+
+User user = array.getObject(0, User.class);
+User user = obj.getObject("key", User.class);
+```
+
+`Kotlin`:
+
+```kotlin
+val array = ... // JSONArray
+val obj = ... // JSONObject
+
+val user = array.getObject<User>(0)
+val user = obj.getObject<User>("key")
+```
+
+#### 2.5.3 转为`JavaBean`
+
+`Java`:
+
+```java
+JSONArray array = ...
+JSONObject obj = ...
+
+User user = obj.toJavaObject(User.class);
+List<User> users = array.toJavaList(User.class);
+```
+
+`Kotlin`:
+
+```kotlin
+val array = ... // JSONArray
+val obj = ... // JSONObject
+
+val user = obj.toObject<User>() // User
+val users = array.toList<User>() // List<User>
+```
+
+### 2.6 将`JavaBean`对象序列化为`JSON`
+
+`Java`:
+
+```java
+class User {
+    public int id;
+    public String name;
 }
 
-Product product = new Product();
-product.id = 1001;
-product.name = "DataWorks";
+User user = new User();
+user.id = 2;
+user.name = "FastJson2";
 
-JSON.toJSONString(product);
+String text = JSON.toJSONString(user);
+byte[] bytes = JSON.toJSONBytes(user);
+```
 
-// 生成如下的结果
+`Kotlin`:
+
+```kotlin
+class User(
+    var id: Int,
+    var name: String
+)
+
+val user = User()
+user.id = 2
+user.name = "FastJson2"
+
+val text = user.toJSONString() // String
+val bytes = user.toJSONByteArray() // ByteArray
+```
+
+序列化结果:
+
+```json
 {
-	"id"	: 1001,
-	"name"	: "DataWorks"
+    "id"   : 2,
+    "name" : "FastJson2"
 }
-
-JSON.toJSONString(product, JSONWriter.Feature.BeanToArray);
-// 生成如下的结果
-[123, "DataWorks"]
 ```
 
-## 4.2 将JavaBean对象生成UTF8编码的byte[]
+# 3. 进阶使用
+
+### 3.1 使用`JSONB`
+
+#### 3.1.1 将`JavaBean`对象序列化`JSONB`
+
 ```java
-Product product = ...;
-byte[] utf8JSONBytes = JSON.toJSONBytes(product);
+User user = ...;
+byte[] bytes = JSONB.toBytes(user);
+byte[] bytes = JSONB.toBytes(user, JSONWriter.Feature.BeanToArray);
 ```
 
-## 4.3 将JavaBean对象生成JSONB格式的byte[]
-```java
-Product product = ...;
-byte[] jsonbBytes = JSONB.toBytes(product);
+#### 3.1.2 将`JSONB`数据解析为`JavaBean`
 
-byte[] jsonbBytes = JSONB.toBytes(product, JSONWriter.Feature.BeanToArray);
+```java
+byte[] bytes = ...
+User user = JSONB.parseObject(bytes, User.class);
+User user = JSONB.parseObject(bytes, User.class, JSONReader.Feature.SupportBeanArrayMapping);
 ```
 
-# 5. 读取JavaBean
-## 5.1 将字符串读取成JavaBean
+### 3.2 使用`JSONPath`
+
+#### 3.2.1 使用`JSONPath`读取部分数据
+
 ```java
-String str = "{\"id\":123}";
-Product product = JSON.parseObject(str, Product.class);
-```
-
-## 5.2 将UTF8编码的byte[]读取成JavaBean
-```java
-byte[] utf8Bytes = "{\"id\":123}".getBytes(StandardCharsets.UTF_8);
-Product product = JSON.parseObject(utf8Bytes, Product.class);
-```
-
-## 5.3 将JSONB数据读取成JavaBean
-```java
-byte[] jsonbBytes = ...
-Product product = JSONB.parseObject(jsonbBytes, Product.class);
-
-Product product = JSONB.parseObject(jsonbBytes, Product.class, JSONReader.Feature.SupportBeanArrayMapping);
-```
-
-# 6. 使用JSONPath
-## 6.1 使用JSONPath部分读取数据
-```java
-String str = ...;
-
+String text = ...;
 JSONPath path = JSONPath.of("$.id"); // 缓存起来重复使用能提升性能
 
-JSONReader parser = JSONReader.of(str);
+JSONReader parser = JSONReader.of(text);
 Object result = path.extract(parser);
 ```
 
-## 6.2 使用JSONPath读取部分utf8Bytes的数据
-```java
-byte[] utf8Bytes = ...;
+#### 3.2.2 使用`JSONPath`读取部分`byte[]`的数据
 
+```java
+byte[] bytes = ...;
 JSONPath path = JSONPath.of("$.id"); // 缓存起来重复使用能提升性能
 
-JSONReader parser = JSONReader.of(utf8Bytes);
+JSONReader parser = JSONReader.of(bytes);
 Object result = path.extract(parser);
 ```
 
-## 6.3 使用JSONPath读取部分jsonbBytes的数据
-```java
-byte[] jsonbBytes = ...;
+#### 3.2.3 使用`JSONPath`读取部分`byte[]`的数据
 
+```java
+byte[] bytes = ...;
 JSONPath path = JSONPath.of("$.id"); // 缓存起来重复使用能提升性能
 
-JSONReader parser = JSONReader.ofJSONB(jsonbBytes); // 注意，这是利用ofJSONB方法
+JSONReader parser = JSONReader.ofJSONB(bytes); // 注意这里使用ofJSONB方法
 Object result = path.extract(parser);
 ```
-
-
-## 7. 定制序列化
-1. Feature介绍 https://github.com/alibaba/fastjson2/wiki/Features_cn
-2. Annotation介绍 https://github.com/alibaba/fastjson2/wiki/fastjson2_annotations
-3. 使用Mixin注入Anntation定制序列化和反序列化 https://github.com/alibaba/fastjson2/wiki/mixin_cn
-4. 实现ObjectWriter和ObjectReader实现定制序列化和反序列化 https://github.com/alibaba/fastjson2/wiki/register_custom_reader_writer_cn
-
-
-
-
