@@ -26,7 +26,7 @@ FASTJSON v2项目目前处于活跃状态，会不定期发布新版本，你可
 <dependency>
     <groupId>com.alibaba</groupId>
     <artifactId>fastjson</artifactId>
-    <version>2.0.4</version>
+    <version>${fastjson2.version}</version>
 </dependency>
 ```
 
