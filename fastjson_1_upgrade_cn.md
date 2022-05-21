@@ -38,6 +38,8 @@ FASTJSON v2项目目前处于活跃状态，会不定期发布新版本，你可
 
 ```java
 import com.alibaba.fastjson2.JSON;
+import com.alibaba.fastjson2.JSONObject;
+import com.alibaba.fastjson2.JSONArray;
 ```
 
 * Maven依赖
