@@ -1,4 +1,4 @@
-## 1. 去掉GB18030的支持
+## 1. 去掉graal不支持的代码
 * 去掉com.alibaba.fastjson2.util#GB18030
 * 去掉JDKUtils中和MethodHandles.Lookup
 * 去掉ASM相关内容
