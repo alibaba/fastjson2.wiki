@@ -75,7 +75,7 @@ EishayParseString.jackson    thrpt    5   765.751 ± 6.288  ops/ms
 
 # 4. Parse UTF8 Bytes to Java Bean
 将UTF8编码的Bytes反序列化为JavaBean，这个场景在网络传输和缓存场景常用
-## JDK8 
+## JDK8
 JDK 8环境下FASTJSON 2比FASTJSON 1快20.96%，比Jackson快65.03%。
 ```java
 Benchmark                        Mode  Cnt     Score    Error   Units
@@ -220,8 +220,9 @@ EishayWriteUTF8Bytes.jackson    thrpt    5  1590.268 ± 12.166  ops/ms
 ```
 
 # 9. Write JavaBean to Binary
-这个是序列化的场景，将JavaBean序列化
+这个是序列化的场景，将JavaBean序列化为二进制格式，用于缓存和网络传输。这个场景可以看出JSONB的极速性能。
 ## JDK 8
+FASTJSON2 JSONB比快425.14%，比java内置序列化快672.31%
 ```java
 Benchmark                              Mode  Cnt     Score    Error   Units
 EishayWriteBinary.fastjson2JSONB      thrpt    5  3355.913 ± 22.156  ops/ms
@@ -249,7 +250,9 @@ EishayWriteBinary.javaSerialize       thrpt    5   453.639 ±  4.727  ops/ms
 ```
 
 # 10. Read Binary to JavaBean
+这个是序列化的场景，将二进制的byte数组反序列化为JavaBean，用于缓存和网络传输。这个场景可以看出JSONB的极速性能。
 ## JDK 8
+FASTJSON2 JSONB比快731.28%，比java内置序列化快5139.68%
 ```java
 Benchmark                              Mode  Cnt     Score    Error   Units
 EishayParseBinary.fastjson2JSONB      thrpt    5  3130.576 ± 23.829  ops/ms
