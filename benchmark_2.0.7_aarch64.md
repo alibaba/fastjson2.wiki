@@ -2,6 +2,7 @@
 * MacOS Monterey Version 12.4(21F79)
 * Chip Apple M1 Max
 * Memory 64 GB
+* 测试代码 https://github.com/alibaba/fastjson2/tree/2.0.7/benchmark/src/main/java/com/alibaba/fastjson2/benchmark/eishay
 
 ## 1.1 JDK
 * JDK 8 zulu8.60.0.21-ca-jdk8.0.322-macosx_aarch64
@@ -12,6 +13,7 @@
 * Jackson 2.13.3
 * FASTJSON 1.2.83
 * FASTJSON 2.0.7
+* Hessian 4.0.66
 
 # 2. Parse String to Tree
 这个场景是将字符串解析为JSONObject或者HashMap，不涉及绑定JavaBean对象。
