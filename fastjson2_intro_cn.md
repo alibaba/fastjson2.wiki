@@ -7,8 +7,8 @@
 - 支持`Java`服务端、客户端`Android`、大数据场景。
 - 支持`Kotlin`
 - 支持 `JSON Schema` https://github.com/alibaba/fastjson2/wiki/json_schema_cn
-- 支持`Android` [(2.0.7.android)](https://repo1.maven.org/maven2/com/alibaba/fastjson2/fastjson2/2.0.7.graal/)
-- 支持`Graal Native-Image` [(2.0.7.graal)](https://repo1.maven.org/maven2/com/alibaba/fastjson2/fastjson2/2.0.7.graal/)
+- 支持`Android` [(2.0.10.android)](https://repo1.maven.org/maven2/com/alibaba/fastjson2/fastjson2/2.0.10.graal/)
+- 支持`Graal Native-Image` [(2.0.10.graal)](https://repo1.maven.org/maven2/com/alibaba/fastjson2/fastjson2/2.0.10.graal/)
 
 [![fastjson](docs/logo.jpg "fastjson")](https://github.com/alibaba/fastjson2/blob/main/docs/logo.jpg)
 
@@ -31,7 +31,7 @@
 <dependency>
     <groupId>com.alibaba.fastjson2</groupId>
     <artifactId>fastjson2</artifactId>
-    <version>2.0.7</version>
+    <version>2.0.10</version>
 </dependency>
 ```
 
@@ -39,7 +39,7 @@
 
 ```groovy
 dependencies {
-    implementation 'com.alibaba.fastjson2:fastjson2:2.0.7'
+    implementation 'com.alibaba.fastjson2:fastjson2:2.0.10'
 }
 ```
 
@@ -57,7 +57,7 @@ dependencies {
 <dependency>
     <groupId>com.alibaba</groupId>
     <artifactId>fastjson</artifactId>
-    <version>2.0.7</version>
+    <version>2.0.10</version>
 </dependency>
 ```
 
@@ -65,7 +65,7 @@ dependencies {
 
 ```groovy
 dependencies {
-    implementation 'com.alibaba:fastjson:2.0.7'
+    implementation 'com.alibaba:fastjson:2.0.10'
 }
 ```
 
@@ -79,7 +79,7 @@ dependencies {
 <dependency>
     <groupId>com.alibaba.fastjson2</groupId>
     <artifactId>fastjson2-kotlin</artifactId>
-    <version>2.0.7</version>
+    <version>2.0.10</version>
 </dependency>
 ```
 
@@ -87,7 +87,7 @@ dependencies {
 
 ```kotlin
 dependencies {
-    implementation("com.alibaba.fastjson2:fastjson2-kotlin:2.0.7")
+    implementation("com.alibaba.fastjson2:fastjson2-kotlin:2.0.10")
 }
 ```
 
