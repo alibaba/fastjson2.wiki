@@ -1,4 +1,12 @@
 # 1. 测试环境
+## 各个库的版本
+* fastjson2 2.0.12
+* fastjson1 1.0.83
+* jackson 2.13.3
+* gson 2.9.1
+* kryo 5.3.0
+* hessian 4.0.66
+
 ## 1.1 服务器环境
 测试的服务器基于阿里云最新代ECS，包括x64架构的Intel和AMD处理器，ARM架构的AltraMax和阿里云平头哥的倚天处理器。
 * ecs.c7.xlarge
