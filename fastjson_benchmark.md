@@ -9,22 +9,29 @@
 
 ## 1.2 服务器环境
 测试的服务器基于阿里云最新代ECS，包括x64架构的Intel和AMD处理器，ARM架构的AltraMax和阿里云平头哥的倚天处理器。
-* ecs.c7.xlarge
+```
+cs.c7a.xlarge
+ecs.c7a.xlarge
+ecs.c6r.xlarge
+ecs.g8m.xlarge
+```
+
+### ecs.c7.xlarge
 这个是阿里云当前代标准型ECS，处理器型号 Intel Xeon(Ice Lake) Platinum 8369B，4核，8G内存
 ![image](https://user-images.githubusercontent.com/1166785/185742828-17bcf54a-5481-4da9-bac1-34696f8f9457.png)
 
 
-* ecs.c7a.xlarge
+### ecs.c7a.xlarge
   这个是阿里云当前代标准型ECS，处理器型号 AMD EPYC™ Milan 7T83，4核，8G内存
 ![image](https://user-images.githubusercontent.com/1166785/185742846-6289a445-cf2c-47d6-b509-83ac3019ca0a.png)
 
 
-* ecs.c6r.xlarge
+### ecs.c6r.xlarge
   这个是阿里云上售卖ARM处理器ECS，处理器型号 Ampere Altra / AltraMax，4核，8G内存
 ![image](https://user-images.githubusercontent.com/1166785/185742859-ea073313-6036-402c-a113-d305b1b854b5.png)
 
 
-* ecs.g8m.xlarge
+### ecs.g8m.xlarge
   这个是阿里云上售卖ARM处理器，处理器型号 Yitian 710，4核，16G内存。这个是阿里云平头哥的倚天710处理器，需要联系客服才能购买。
 ![image](https://user-images.githubusercontent.com/1166785/185742863-b9a5f823-46b0-4cfb-8bd7-996567650e2a.png)
 
