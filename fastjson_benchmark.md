@@ -59,8 +59,8 @@ mvn clean install -Dmaven.test.skip
 ~/Install/jdk-18.0.2/bin/java -cp ~/git/fastjson2/benchmark/target/fastjson2-benchmarks.jar com.alibaba.fastjson2.benchmark.eishay.Eishay
 ```
 
-# 测试数据&结果分析
-## EishayParseString
+# 2. 测试数据&结果分析
+## 2.1 EishayParseString
 这个是最常用的场景，将JSON格式字符串反序列化为Java对象，这个场景在fastjson中的代码如下：
 ```java
 String str = "...";
@@ -102,7 +102,7 @@ fastjson2 > fastjson1 > jackson > gson
 | ecs.g8m.xlarge-oracle-jdk-18.0.2_aarch64	|	1089.054	|	999.211 (91.75%)	|	396.401 (36.4%)	|	268.559 (24.66%) |
 
 
-## EishayParseStringPretty
+## 2.2 EishayParseStringPretty
 这个场景是将格式化过的JSON格式字符串反序列化为Java对象，这个场景fastjson1的parse算法不擅长的。这个场景fastjson2表现仍然非常好。
 这个场景在ecs.c7.xlarge-oracle-jdk1.8.0_341_x64环境下，fastjson1的性能是fastjson2的27.29%，jackson的性能是fastjson2的50.56%，gson是fastjson2的43.01%.
 
@@ -146,7 +146,7 @@ fastjson2 > jackson > gson  > fastjson1
 | ecs.g8m.xlarge-oracle-jdk-jdk-17.0.4_aarch64	|	784.183	|	259.68 (33.11%)	|	387.016 (49.35%)	|	317.655 (40.51%) |
 | ecs.g8m.xlarge-oracle-jdk-18.0.2_aarch64	|	782.402	|	247.16 (31.59%)	|	359.573 (45.96%)	|	323.368 (41.33%) |
 
-## EishayParseTreeString
+## 2.3 EishayParseTreeString
 
 
 这个场景是将JSON格式字符串反序列化为JSONObject，这也是一个最常见的场景之一，这个场景在fastjson中的代码如下：
@@ -188,7 +188,7 @@ fastjson2 > fastjson1 > jackson > gson
 | ecs.g8m.xlarge-oracle-jdk-jdk-17.0.4_aarch64	|	787.272	|	412.435 (52.39%)	|	426.889 (54.22%)	|	245.45 (31.18%) |
 | ecs.g8m.xlarge-oracle-jdk-18.0.2_aarch64	|	793.481	|	368.496 (46.44%)	|	414.609 (52.25%)	|	279.315 (35.2%) |
 
-## EishayParseTreeStringPretty
+## 2.4 EishayParseTreeStringPretty
 
 这个场景在fastjson中的代码如下：
 ```java
@@ -232,7 +232,7 @@ fastjson2 > jackson > fastjson1 > gson
 | ecs.g8m.xlarge-oracle-jdk-18.0.2_aarch64	|	606.432	|	337.089 (55.59%)	|	355.232 (58.58%)	|	250.433 (41.3%) |
 
 
-## EishayParseUTF8Bytes
+## 2.5 EishayParseUTF8Bytes
 
 
 这个是将UTF8格式的byte数组反序列化为Java对象，这个场景在缓存和RPC场景中常用。
@@ -276,7 +276,7 @@ fastjson2 > fastjson1 > jackson > gson
 | ecs.g8m.xlarge-oracle-jdk-jdk-17.0.4_aarch64	|	975.486	|	767.593 (78.69%)	|	440.031 (45.11%)	|	276.31 (28.33%) |
 | ecs.g8m.xlarge-oracle-jdk-18.0.2_aarch64	|	922.588	|	789.418 (85.57%)	|	453.087 (49.11%)	|	283.509 (30.73%) |
 
-## EishayParseUTF8BytesPretty
+## 2.6 EishayParseUTF8BytesPretty
 这个是将格式化过后的UTF8格式的byte数组反序列化为Java对象，这个场景在缓存和RPC场景中常用。
 
 这个场景在fastjson中的代码如下：
@@ -323,7 +323,7 @@ fastjson2 > jackson > gson > fastjson1
 | ecs.g8m.xlarge-oracle-jdk-18.0.2_aarch64	|	702.402	|	218.875 (31.16%)	|	410.706 (58.47%)	|	271.897 (38.71%) |
 
 
-## EishayParseTreeUTF8Bytes
+## 2.7 EishayParseTreeUTF8Bytes
 
 这个是将UTF8格式的byte数组反序列化为JSONObject. 这个场景在fastjson中的代码如下：
 ```java
@@ -365,7 +365,7 @@ fastjson2 > jackson > fastjson1 > gson
 | ecs.g8m.xlarge-oracle-jdk-18.0.2_aarch64	|	714.17	|	325.797 (45.62%)	|	477.229 (66.82%)	|	241.458 (33.81%) |
 
 
-## EishayParseTreeUTF8BytesPretty
+## 2.8 EishayParseTreeUTF8BytesPretty
 这个是将格式化过后的UTF8格式的byte数组反序列化为JSONObject， 这个场景在fastjson中的代码如下：
 ```java
 // 这里输入的是格式化过后的json字符串
@@ -409,7 +409,7 @@ fastjson2 > jackson > fastjson1 > gson
 | ecs.g8m.xlarge-oracle-jdk-jdk-17.0.4_aarch64	|	622.918	|	250.837 (40.27%)	|	441.649 (70.9%)	|	279.948 (44.94%) |
 | ecs.g8m.xlarge-oracle-jdk-18.0.2_aarch64	|	583.691	|	209.574 (35.9%)	|	440.884 (75.53%)	|	277.102 (47.47%) |
 
-## EishayWriteString
+## 2.9 EishayWriteString
 
 这个是Java对象序列化成字符串， 这个是最常用的场景之一。这个场景在fastjson中的代码如下：
 ```java
@@ -446,7 +446,7 @@ fastjson2 > jackson > fastjson1 > gson
 | ecs.g8m.xlarge-oracle-jdk-jdk-17.0.4_aarch64	|	1372.859	|	417.568 (30.42%)	|	664.706 (48.42%)	|	204.356 (14.89%) |
 | ecs.g8m.xlarge-oracle-jdk-18.0.2_aarch64	|	1314.683	|	441.703 (33.6%)	|	564.61 (42.95%)	|	200.301 (15.24%) |
 
-## EishayWriteUTF8Bytes
+## 2.10 EishayWriteUTF8Bytes
 
 这个是Java对象序列化成UTF格式的byte数组， 这个是最常用的场景之一，在缓存和RPC场景常用。gson不直接支持，需要先序列化为String再转换为UTF8格式的byte数组。
 
@@ -490,7 +490,7 @@ fastjson2 > jackson > fastjson1 > gson
 
 
 
-## EishayWriteBinary
+## 2.11 EishayWriteBinary
 这个场景是将Java对象序列化为二进制的byte数组，是缓存序列化和RPC场景使用序列化协议的典型场景。
 
 fastson2内置支持二进制格式jsonb，jsonb是fastjson2为了RPC场景设计的序列化和反序列化设置的高性能序列化协议。
@@ -546,7 +546,7 @@ fastjson2JSONBArrayMapping > fastjson2JSONB > kryo  >  fastjson2UTF8Bytes > hess
 | ecs.g8m.xlarge-oracle-jdk-18.0.2_aarch64	|	2004.688	|	3157.957 (157.53%)	|	1417.265 (70.7%)	|	332.99 (16.61%)	|	224.267 (11.19%)	|	1454.408 (72.55%) |
 
 
-## EishayParseBinary
+## 2.12 EishayParseBinary
 这个场景是将二进制的byte数组反序列化为Java对象，是缓存序列化和RPC场景使用序列化协议的典型场景。
 
 fastjson2JSONBArrayMapping的代码如下：
