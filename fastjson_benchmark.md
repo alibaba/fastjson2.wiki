@@ -60,6 +60,8 @@ mvn clean install -Dmaven.test.skip
 ```
 
 # 2. 测试数据&结果分析
+原始数据 https://github.com/alibaba/fastjson2/blob/2.0.12/docs/benchmark/benchmark_2.0.12_raw.md
+
 ## 2.1 EishayParseString
 这个是最常用的场景，将JSON格式字符串反序列化为Java对象，这个场景在fastjson中的代码如下：
 ```java
