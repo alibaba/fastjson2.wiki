@@ -1,5 +1,5 @@
 # 1. 测试环境
-## 各个库的版本
+## 1.1 各个库的版本
 * fastjson2 2.0.12
 * fastjson1 1.0.83
 * jackson 2.13.3
@@ -7,7 +7,7 @@
 * kryo 5.3.0
 * hessian 4.0.66
 
-## 1.1 服务器环境
+## 1.2 服务器环境
 测试的服务器基于阿里云最新代ECS，包括x64架构的Intel和AMD处理器，ARM架构的AltraMax和阿里云平头哥的倚天处理器。
 * ecs.c7.xlarge
 这个是阿里云当前代标准型ECS，处理器型号 Intel Xeon(Ice Lake) Platinum 8369B，4核，8G内存
@@ -29,14 +29,14 @@
 ![image](https://user-images.githubusercontent.com/1166785/185742863-b9a5f823-46b0-4cfb-8bd7-996567650e2a.png)
 
 
-## 1.2 JDK版本
+## 1.3 JDK版本
 基于Oracle最新版本的Linux x64/aarch64的JDK版本，下载地址 https://www.oracle.com/java/technologies/
 * oracle-jdk1.8.0_341
 * oracle-jdk-11.0.16
 * oracle-jdk-17.0.4
 * oracle-jdk-jdk-18.0.2
 
-## 1.3 测试代码以及运行方式
+## 1.4 测试代码以及运行方式
 * 代码路径
 https://github.com/alibaba/fastjson2/tree/2.0.12/benchmark/src/main/java/com/alibaba/fastjson2/benchmark/eishay
 
