@@ -1,7 +1,7 @@
 # FASTJSON 1.x升级指南
 
 ## 1. 为什么要升级
-* 性能更好，具体性能数据 [https://alibaba.github.io/fastjson2/benchmark_cn](https://alibaba.github.io/fastjson2/benchmark_cn)
+* 性能更好，具体性能数据 https://github.com/alibaba/fastjson2/wiki/fastjson_benchmark
 * 支持JDK新特性，包括JDK 14引入的Record，Lambda表达式的更原生支持，GraalVM Native-Image支持
 * 原生支持kotlin
 * 支持 JSON Schema [https://alibaba.github.io/fastjson2/json_schema_cn](https://alibaba.github.io/fastjson2/json_schema_cn)
