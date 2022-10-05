@@ -427,7 +427,7 @@ jdk19 100%        68.75%      64.34%       20.59%
 | ecs.g8m.xlarge | oracle-jdk-19_aarch64  |     991.672     |     619.929 (62.51%)  |     687.333 (69.31%)  |     226.537 (22.84%) |
 
 
-## 2.7 EishayWriteBinary
+## 2.8 EishayWriteBinary
 这个场景是将Java对象序列化为二进制的byte数组，是缓存序列化和RPC场景使用序列化协议的典型场景。
 
 fastson2内置支持二进制格式jsonb，jsonb是fastjson2为了RPC场景设计的序列化和反序列化设置的高性能序列化协议。
@@ -493,7 +493,7 @@ jdk19 100%             56.09%               9.50%     6.23%
 | ecs.g8m.xlarge | oracle-jdk-19_aarch64  |     1617.92     |     1495.444 (92.43%) |     340.406 (21.04%)  |     221.413 (13.69%) |
 
 
-## 2.12 EishayParseBinary
+## 2.9 EishayParseBinary
 这个场景是将二进制的byte数组反序列化为Java对象，是缓存序列化和RPC场景使用序列化协议的典型场景。
 
 fastjson2JSONBArrayMapping的代码如下：
