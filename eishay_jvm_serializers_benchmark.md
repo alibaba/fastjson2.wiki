@@ -23,17 +23,17 @@ Benchmarks serializers
 <li>no manual optimizations.</li>
 <li>schema is known in advance (pre registration or even class generation). (Not all might make use of that)</li>
 </ul>
-<b>Ser Time+Deser Time (ns)</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x374&chd=t:292,364,495,603,821,613,732,708,822,1279,1403,1150,1173,1296,1806,3744,4985,23863|425,421,730,637,443,731,785,987,1128,701,691,1432,1728,1919,2013,2909,20010,70802&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,94665&chxr=1,0,94665&chxt=y,x&chxl=0:|json%2Fjson-lib%2Fdatabind|java-built-in|json%2Fgson%2Fdatabind|json%2Ffastjson%2Fdatabind|json-array%2Ffastjson%2Fdatabind|json%2Fjackson%2Fdatabind|json%2Fjackson%2Bafterburner%2Fdatabind|thrift|thrift-compact|msgpack%2Fdatabind|json%2Ffastjson2%2Fdatabind|kryo-auto-flat|json-array%2Ffastjson2%2Fdatabind|protobuf|jsonb%2Ffastjson2%2Fdatabind|protostuff|jsonb-array%2Ffastjson2%2Fdatabind|colfer'/>
-<br clear='all' /><b>Size, Compressed size [light] in bytes</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x374&chd=t:145,150,152,153,152,152,184,168,171,201,235,247,271,271,273,271,268,520|82,86,89,89,90,91,89,111,113,151,131,207,217,217,215,218,221,372&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,892&chxr=1,0,892&chxt=y,x&chxl=0:|java-built-in|json%2Fgson%2Fdatabind|json%2Ffastjson%2Fdatabind|json%2Fjson-lib%2Fdatabind|json%2Fjackson%2Fdatabind|json%2Fjackson%2Bafterburner%2Fdatabind|json%2Ffastjson2%2Fdatabind|jsonb%2Ffastjson2%2Fdatabind|thrift|json-array%2Ffastjson%2Fdatabind|json-array%2Ffastjson2%2Fdatabind|kryo-auto-flat|thrift-compact|protobuf|protostuff|colfer|msgpack%2Fdatabind|jsonb-array%2Ffastjson2%2Fdatabind'/>
+<b>Ser Time+Deser Time (ns)</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x374&chd=t:364,495,603,821,613,732,603,708,822,1279,1403,1150,1173,1296,1806,3744,4985,23863|421,730,637,443,731,785,973,987,1128,701,691,1432,1728,1919,2013,2909,20010,70802&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,94665&chxr=1,0,94665&chxt=y,x&chxl=0:|json%2Fjson-lib%2Fdatabind|java-built-in|json%2Fgson%2Fdatabind|json%2Ffastjson%2Fdatabind|json-array%2Ffastjson%2Fdatabind|json%2Fjackson%2Fdatabind|json%2Fjackson%2Bafterburner%2Fdatabind|thrift|thrift-compact|msgpack%2Fdatabind|json%2Ffastjson2%2Fdatabind|json%2Fdsl-json%2Fdatabind|kryo-auto-flat|json-array%2Ffastjson2%2Fdatabind|protobuf|jsonb%2Ffastjson2%2Fdatabind|protostuff|jsonb-array%2Ffastjson2%2Fdatabind'/>
+<br clear='all' /><b>Size, Compressed size [light] in bytes</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x374&chd=t:145,150,153,152,152,184,168,171,201,235,247,271,271,271,273,271,268,520|82,86,89,90,91,89,111,113,151,131,207,217,217,217,215,218,221,372&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,892&chxr=1,0,892&chxt=y,x&chxl=0:|java-built-in|json%2Fgson%2Fdatabind|json%2Ffastjson%2Fdatabind|json%2Fjson-lib%2Fdatabind|json%2Fjackson%2Fdatabind|json%2Fjackson%2Bafterburner%2Fdatabind|json%2Fdsl-json%2Fdatabind|json%2Ffastjson2%2Fdatabind|jsonb%2Ffastjson2%2Fdatabind|thrift|json-array%2Ffastjson%2Fdatabind|json-array%2Ffastjson2%2Fdatabind|kryo-auto-flat|thrift-compact|protobuf|protostuff|msgpack%2Fdatabind|jsonb-array%2Ffastjson2%2Fdatabind'/>
 <br clear='all' />
 <pre>                                   create     ser   deser   total   size  +dfl
-colfer                                 43     292     424     717    241   152
 jsonb-array/fastjson2/databind         58     364     421     785    227   145
 protostuff                             73     495     730    1225    242   153
 jsonb/fastjson2/databind               57     603     636    1240    366   235
 protobuf                              265     821     443    1264    242   152
 json-array/fastjson2/databind          57     613     731    1344    279   168
 kryo-auto-flat                         56     732     785    1517    273   184
+json/dsl-json/databind                 57     603     973    1576    488   271
 json/fastjson2/databind                57     708     986    1695    454   247
 msgpack/databind                       54     822    1128    1950    236   150
 thrift-compact                         78    1279     701    1980    243   152
@@ -69,11 +69,10 @@ Contains serializer(-configurations)
 <ul><li>Only cycle free tree structures. An object referenced twice will be serialized twice.</li>
 <li>schema is known in advance (pre registration, intermediate message description languages, class generation).</li>
 </ul>
-<b>Ser Time+Deser Time (ns)</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x154&chd=t:292,364,603,821,822,1279,1403|425,421,637,443,1128,701,691&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,2094&chxr=1,0,2094&chxt=y,x&chxl=0:|thrift|thrift-compact|msgpack%2Fdatabind|protobuf|jsonb%2Ffastjson2%2Fdatabind|jsonb-array%2Ffastjson2%2Fdatabind|colfer'/>
-<br clear='all' /><b>Size, Compressed size [light] in bytes</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x154&chd=t:145,150,152,152,152,201,235|82,86,89,90,91,151,131&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,366&chxr=1,0,366&chxt=y,x&chxl=0:|jsonb%2Ffastjson2%2Fdatabind|thrift|thrift-compact|protobuf|colfer|msgpack%2Fdatabind|jsonb-array%2Ffastjson2%2Fdatabind'/>
+<b>Ser Time+Deser Time (ns)</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x134&chd=t:364,603,821,822,1279,1403|421,637,443,1128,701,691&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,2094&chxr=1,0,2094&chxt=y,x&chxl=0:|thrift|thrift-compact|msgpack%2Fdatabind|protobuf|jsonb%2Ffastjson2%2Fdatabind|jsonb-array%2Ffastjson2%2Fdatabind'/>
+<br clear='all' /><b>Size, Compressed size [light] in bytes</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x134&chd=t:145,150,152,152,201,235|82,86,90,91,151,131&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,366&chxr=1,0,366&chxt=y,x&chxl=0:|jsonb%2Ffastjson2%2Fdatabind|thrift|thrift-compact|protobuf|msgpack%2Fdatabind|jsonb-array%2Ffastjson2%2Fdatabind'/>
 <br clear='all' />
 <pre>                                   create     ser   deser   total   size  +dfl
-colfer                                 43     292     424     717    241   152
 jsonb-array/fastjson2/databind         58     364     421     785    227   145
 jsonb/fastjson2/databind               57     603     636    1240    366   235
 protobuf                              265     821     443    1264    242   152
@@ -88,11 +87,12 @@ thrift                                 78    1403     691    2094    352   201
 <ul><li>text format based. Usually can be read by anybody. Frequently inline schema inside data.</li>
 <li>Mixed regarding required preparation, object graph awareness (references).</li>
 </ul>
-<b>Ser Time+Deser Time (ns)</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x154&chd=t:613,708,1173,1296,1806,3744,23863|731,987,1728,1919,2013,2909,70802&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,94665&chxr=1,0,94665&chxt=y,x&chxl=0:|json%2Fjson-lib%2Fdatabind|json%2Fgson%2Fdatabind|json%2Ffastjson%2Fdatabind|json-array%2Ffastjson%2Fdatabind|json%2Fjackson%2Fdatabind|json%2Ffastjson2%2Fdatabind|json-array%2Ffastjson2%2Fdatabind'/>
-<br clear='all' /><b>Size, Compressed size [light] in bytes</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x154&chd=t:168,171,247,271,273,271,268|111,113,207,217,215,218,221&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,489&chxr=1,0,489&chxt=y,x&chxl=0:|json%2Fgson%2Fdatabind|json%2Ffastjson%2Fdatabind|json%2Fjson-lib%2Fdatabind|json%2Fjackson%2Fdatabind|json%2Ffastjson2%2Fdatabind|json-array%2Ffastjson%2Fdatabind|json-array%2Ffastjson2%2Fdatabind'/>
+<b>Ser Time+Deser Time (ns)</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x174&chd=t:613,603,708,1173,1296,1806,3744,23863|731,973,987,1728,1919,2013,2909,70802&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,94665&chxr=1,0,94665&chxt=y,x&chxl=0:|json%2Fjson-lib%2Fdatabind|json%2Fgson%2Fdatabind|json%2Ffastjson%2Fdatabind|json-array%2Ffastjson%2Fdatabind|json%2Fjackson%2Fdatabind|json%2Ffastjson2%2Fdatabind|json%2Fdsl-json%2Fdatabind|json-array%2Ffastjson2%2Fdatabind'/>
+<br clear='all' /><b>Size, Compressed size [light] in bytes</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x174&chd=t:168,171,247,271,271,273,271,268|111,113,207,217,217,215,218,221&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,489&chxr=1,0,489&chxt=y,x&chxl=0:|json%2Fgson%2Fdatabind|json%2Ffastjson%2Fdatabind|json%2Fjson-lib%2Fdatabind|json%2Fjackson%2Fdatabind|json%2Fdsl-json%2Fdatabind|json%2Ffastjson2%2Fdatabind|json-array%2Ffastjson%2Fdatabind|json-array%2Ffastjson2%2Fdatabind'/>
 <br clear='all' />
 <pre>                                   create     ser   deser   total   size  +dfl
 json-array/fastjson2/databind          57     613     731    1344    279   168
+json/dsl-json/databind                 57     603     973    1576    488   271
 json/fastjson2/databind                57     708     986    1695    454   247
 json/jackson/databind                  57    1173    1728    2901    488   271
 json-array/fastjson/databind           59    1296    1920    3215    284   171
@@ -134,13 +134,13 @@ msgpack/databind                       54     822    1128    1950    236   150
 
 
 <pre>                                   create     ser   deser   total   size  +dfl
-colfer                                 43     292     424     717    241   152
 jsonb-array/fastjson2/databind         58     364     421     785    227   145
 protostuff                             73     495     730    1225    242   153
 jsonb/fastjson2/databind               57     603     636    1240    366   235
 protobuf                              265     821     443    1264    242   152
 json-array/fastjson2/databind          57     613     731    1344    279   168
 kryo-auto-flat                         56     732     785    1517    273   184
+json/dsl-json/databind                 57     603     973    1576    488   271
 json/fastjson2/databind                57     708     986    1695    454   247
 msgpack/databind                       54     822    1128    1950    236   150
 thrift-compact                         78    1279     701    1980    243   152
@@ -158,13 +158,13 @@ json/json-lib/databind                 58   23863   70802   94665    488   273
 
 
 <pre>                                   Effort          Format         Structure  Misc
-colfer                             CLASSES_KNOWN   BIN_CROSSLANG  FLAT_TREE  [] generated code                                           
 jsonb-array/fastjson2/databind     ZERO_KNOWLEDGE  BIN_CROSSLANG  FLAT_TREE  []                                                          
 protostuff                         CLASSES_KNOWN   BINARY         FLAT_TREE  [] generated code                                           
 jsonb/fastjson2/databind           ZERO_KNOWLEDGE  BIN_CROSSLANG  FLAT_TREE  []                                                          
 protobuf                           CLASSES_KNOWN   BIN_CROSSLANG  FLAT_TREE  []                                                          
 json-array/fastjson2/databind      ZERO_KNOWLEDGE  JSON           FLAT_TREE  []                                                          
 kryo-auto-flat                     ZERO_KNOWLEDGE  BINARY         FLAT_TREE  [] no class registration, no references                     
+json/dsl-json/databind             CLASSES_KNOWN   JSON           FLAT_TREE  [] Serializes all properties with exact names.              
 json/fastjson2/databind            ZERO_KNOWLEDGE  JSON           FLAT_TREE  []                                                          
 msgpack/databind                   CLASSES_KNOWN   BIN_CROSSLANG  FLAT_TREE  [] uses positional (column) layout (instead of Maps std impl uses) to eliminate use of names
 thrift-compact                     CLASSES_KNOWN   BIN_CROSSLANG  FLAT_TREE  []                                                          
