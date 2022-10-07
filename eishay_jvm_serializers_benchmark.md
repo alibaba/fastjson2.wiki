@@ -26,26 +26,27 @@ Benchmarks serializers
 <b>Ser Time+Deser Time (ns)</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x374&chd=t:614,560,492,817,726,867,1252,848,1390,928,929,1734,1916,1177,1952,1326,1829,7367|551,631,717,433,766,1044,706,1122,707,1262,1408,1072,919,1679,912,1580,1256,11184&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,18551&chxr=1,0,18551&chxt=y,x&chxl=0:|json%2Fjavax-tree%2Fglassfish|avro-fastserde-specific|json%2Fjackson-jr%2Fdatabind|avro-generic|json%2Fjackson%2Fdatabind|avro-fastserde-generic|avro-specific|cbor%2Fjackson%2Fdatabind|protobuf%2Fjackson%2Fdatabind|thrift|msgpack%2Fdatabind|thrift-compact|protobuf%2Fjackson%2Bafterburner%2Fdatabind|kryo-auto-flat|protobuf|protostuff|fst-flat-pre|kryo-registered-flat'/>
 <br clear='all' /><b>Size, Compressed size [light] in bytes</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x374&chd=t:140,136,136,136,136,150,153,152,151,151,152,168,184,201,251,263,271,273|78,88,88,88,88,86,89,90,91,91,91,86,89,151,147,208,217,215&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,488&chxr=1,0,488&chxt=y,x&chxl=0:|json%2Fjavax-tree%2Fglassfish|json%2Fjackson%2Fdatabind|json%2Fjackson-jr%2Fdatabind|cbor%2Fjackson%2Fdatabind|thrift|kryo-auto-flat|fst-flat-pre|thrift-compact|protobuf%2Fjackson%2Fdatabind|protobuf%2Fjackson%2Bafterburner%2Fdatabind|protobuf|protostuff|msgpack%2Fdatabind|avro-fastserde-specific|avro-generic|avro-fastserde-generic|avro-specific|kryo-registered-flat'/>
 <br clear='all' />
-<pre>                                   create     ser   deser   total   size  +dfl
-kryo-registered-flat                   57     614     551    1165    218   140
-fst-flat-pre                           57     560     631    1191    254   168
-protostuff                             72     492     717    1209    242   153
-protobuf                              260     817     433    1250    242   152
-kryo-auto-flat                         58     726     766    1492    273   184
+<pre>
+                                      create     ser   deser   total   size  +dfl
+kryo-registered-flat                      57     614     551    1165    218   140
+fst-flat-pre                              57     560     631    1191    254   168
+protostuff                                72     492     717    1209    242   153
+protobuf                                 260     817     433    1250    242   152
+kryo-auto-flat                            58     726     766    1492    273   184
 protobuf/jackson+afterburner/databind     57     867    1045    1911    242   151
-thrift-compact                         79    1252     706    1958    243   152
-msgpack/databind                       57     848    1122    1970    236   150
-thrift                                 78    1390     707    2097    352   201
-protobuf/jackson/databind              56     928    1262    2190    242   151
-cbor/jackson/databind                  56     929    1408    2337    398   251
-avro-specific                          86    1734    1072    2806    224   136
-avro-fastserde-generic                339    1916     919    2835    224   136
-json/jackson/databind                  57    1177    1679    2856    488   271
-avro-generic                          339    1952     912    2864    224   136
-json/jackson-jr/databind               56    1326    1580    2906    471   263
-avro-fastserde-specific                77    1829    1256    3085    224   136
-json/javax-tree/glassfish             982    7367   11184   18551    488   273
-java-built-in                          56    4605   20094   24700    892   520
+thrift-compact                            79    1252     706    1958    243   152
+msgpack/databind                          57     848    1122    1970    236   150
+thrift                                    78    1390     707    2097    352   201
+protobuf/jackson/databind                 56     928    1262    2190    242   151
+cbor/jackson/databind                     56     929    1408    2337    398   251
+avro-specific                             86    1734    1072    2806    224   136
+avro-fastserde-generic                   339    1916     919    2835    224   136
+json/jackson/databind                     57    1177    1679    2856    488   271
+avro-generic                             339    1952     912    2864    224   136
+json/jackson-jr/databind                  56    1326    1580    2906    471   263
+avro-fastserde-specific                   77    1829    1256    3085    224   136
+json/javax-tree/glassfish                982    7367   11184   18551    488   273
+java-built-in                             56    4605   20094   24700    892   520
 </pre>
 
 
@@ -168,63 +169,65 @@ fst                                    57    1481    1329    2810    319   208
 <h3>Full data</h3>
 
 
-<pre>                                   create     ser   deser   total   size  +dfl
-kryo-manual                            58     403     352     755    213   136
-kryo-opt                               56     589     526    1115    215   136
-protostuff-manual                      57     465     670    1135    242   153
-kryo-registered-flat                   57     614     551    1165    218   140
-protobuf/protostuff                    72     478     712    1189    242   152
-fst-flat-pre                           57     560     631    1191    254   168
-protostuff                             72     492     717    1209    242   153
-protobuf                              260     817     433    1250    242   152
-protostuff-runtime                     57     648     690    1338    244   154
-protobuf/protostuff-runtime            56     679     670    1349    244   153
-wobly                                  36     796     582    1378    254   155
-protostuff-graph                       73     682     725    1407    242   153
-java-manual                            57     836     594    1430    258   151
-wobly-compact                          36     846     603    1449    228   143
-kryo-auto-flat                         58     726     766    1492    273   184
-protostuff-graph-runtime               56     854     751    1605    244   154
-cbor/jackson/manual                    59     838    1044    1883    389   245
+<pre>
+                                      create     ser   deser   total   size  +dfl
+kryo-manual                               58     403     352     755    213   136
+kryo-opt                                  56     589     526    1115    215   136
+protostuff-manual                         57     465     670    1135    242   153
+kryo-registered-flat                      57     614     551    1165    218   140
+protobuf/protostuff                       72     478     712    1189    242   152
+fst-flat-pre                              57     560     631    1191    254   168
+protostuff                                72     492     717    1209    242   153
+protobuf                                 260     817     433    1250    242   152
+protostuff-runtime                        57     648     690    1338    244   154
+protobuf/protostuff-runtime               56     679     670    1349    244   153
+wobly                                     36     796     582    1378    254   155
+protostuff-graph                          73     682     725    1407    242   153
+java-manual                               57     836     594    1430    258   151
+wobly-compact                             36     846     603    1449    228   143
+kryo-auto-flat                            58     726     766    1492    273   184
+protostuff-graph-runtime                  56     854     751    1605    244   154
+cbor/jackson/manual                       59     838    1044    1883    389   245
 protobuf/jackson+afterburner/databind     57     867    1045    1911    242   151
-kryo-registered                        57    1079     870    1949    236   153
-thrift-compact                         79    1252     706    1958    243   152
-msgpack/databind                       57     848    1122    1970    236   150
-fst-flat                               60     887    1103    1990    317   207
-msgpack/manual                         56     882    1125    2007    236   150
-thrift                                 78    1390     707    2097    352   201
-protobuf/jackson/databind              56     928    1262    2190    242   151
-jboss-marshalling-river-ct-manual      57    1173    1033    2206    292   171
-cbor/jackson/databind                  56     929    1408    2337    398   251
-kryo-auto                              56    1195    1152    2347    291   198
-json/jackson/manual                    56    1114    1240    2354    471   262
-avro-fastserde-generic-manual         337    1797     597    2393    224   136
-avro-generic-manual                   332    1805     631    2436    224   136
-avro-specific-manual                   86    1632     963    2595    224   136
-avro-specific                          86    1734    1072    2806    224   136
-fst                                    57    1481    1329    2810    319   208
-avro-fastserde-generic                339    1916     919    2835    224   136
-json/jackson/databind                  57    1177    1679    2856    488   271
-avro-generic                          339    1952     912    2864    224   136
-json/jackson-jr/databind               56    1326    1580    2906    471   263
-avro-fastserde-specific-manual         77    1770    1235    3005    224   136
-avro-fastserde-specific                77    1829    1256    3085    224   136
-jboss-marshalling-river-ct             57    2044    1615    3659    301   203
-jboss-marshalling-river-manual         56    1474    3745    5219    484   245
-hessian                                59    3592    3260    6851    503   319
-jboss-marshalling-river                56    3129    5870    8999    608   395
-jboss-serialization                    58    5236    5583   10819    935   587
-jboss-marshalling-serial               58    6550    7446   13996    859   503
-json/javax-stream/glassfish            57    5573   10028   15601    471   262
-json/javax-tree/glassfish             982    7367   11184   18551    488   273
-java-built-in-serializer               56    4766   19709   24475    892   520
-java-built-in                          56    4605   20094   24700    892   520
-stephenerialization                    53    5434   19722   25156   1096   522
+kryo-registered                           57    1079     870    1949    236   153
+thrift-compact                            79    1252     706    1958    243   152
+msgpack/databind                          57     848    1122    1970    236   150
+fst-flat                                  60     887    1103    1990    317   207
+msgpack/manual                            56     882    1125    2007    236   150
+thrift                                    78    1390     707    2097    352   201
+protobuf/jackson/databind                 56     928    1262    2190    242   151
+jboss-marshalling-river-ct-manual         57    1173    1033    2206    292   171
+cbor/jackson/databind                     56     929    1408    2337    398   251
+kryo-auto                                 56    1195    1152    2347    291   198
+json/jackson/manual                       56    1114    1240    2354    471   262
+avro-fastserde-generic-manual            337    1797     597    2393    224   136
+avro-generic-manual                      332    1805     631    2436    224   136
+avro-specific-manual                      86    1632     963    2595    224   136
+avro-specific                             86    1734    1072    2806    224   136
+fst                                       57    1481    1329    2810    319   208
+avro-fastserde-generic                   339    1916     919    2835    224   136
+json/jackson/databind                     57    1177    1679    2856    488   271
+avro-generic                             339    1952     912    2864    224   136
+json/jackson-jr/databind                  56    1326    1580    2906    471   263
+avro-fastserde-specific-manual            77    1770    1235    3005    224   136
+avro-fastserde-specific                   77    1829    1256    3085    224   136
+jboss-marshalling-river-ct                57    2044    1615    3659    301   203
+jboss-marshalling-river-manual            56    1474    3745    5219    484   245
+hessian                                   59    3592    3260    6851    503   319
+jboss-marshalling-river                   56    3129    5870    8999    608   395
+jboss-serialization                       58    5236    5583   10819    935   587
+jboss-marshalling-serial                  58    6550    7446   13996    859   503
+json/javax-stream/glassfish               57    5573   10028   15601    471   262
+json/javax-tree/glassfish                982    7367   11184   18551    488   273
+java-built-in-serializer                  56    4766   19709   24475    892   520
+java-built-in                             56    4605   20094   24700    892   520
+stephenerialization                       53    5434   19722   25156   1096   522
 </pre>
 
 
 
-<pre>                                   Effort          Format         Structure  Misc
+<pre>
+                                   Effort          Format         Structure  Misc
 kryo-manual                        MANUAL_OPT      BINARY         FLAT_TREE  [] complete manual optimization                             
 kryo-opt                           MANUAL_OPT      BINARY         FLAT_TREE  [] manual optimization                                      
 protostuff-manual                  MANUAL_OPT      BINARY         FLAT_TREE  [] manual                                                   
