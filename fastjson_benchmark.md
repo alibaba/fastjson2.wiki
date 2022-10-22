@@ -55,7 +55,7 @@ https://github.com/alibaba/fastjson2/tree/2.0.15/benchmark/src/main/java/com/ali
 ```shell
 git clone https://github.com/alibaba/fastjson2
 cd fastjson2
-git checkout 2.0.13
+git checkout 2.0.15
 mvn clean install -Dmaven.test.skip
 ~/Install/jdk-1.8.0_341/bin/java -cp ~/git/fastjson2/benchmark/target/fastjson2-benchmarks.jar com.alibaba.fastjson2.benchmark.eishay.Eishay
 ~/Install/jdk-11.0.16/bin/java -cp ~/git/fastjson2/benchmark/target/fastjson2-benchmarks.jar com.alibaba.fastjson2.benchmark.eishay.Eishay
