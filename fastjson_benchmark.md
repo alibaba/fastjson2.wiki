@@ -1,3 +1,5 @@
+更多测试数据看这里 https://github.com/alibaba/fastjson2/tree/main/docs/benchmark
+
 # 1. 测试环境
 ## 1.1 各个库的版本
 * fastjson2 2.0.15
