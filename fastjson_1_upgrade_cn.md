@@ -53,12 +53,24 @@ import com.alibaba.fastjson2.JSONArray;
 </dependency>
 ```
 
-如果你需要用到spring支持的功能，还需要依赖`fastjson2-extension`
+如果你需要用到spring支持的功能，还需要依赖`fastjson2-extension-spring5`或者`fastjson2-extension-spring6`
+
+https://github.com/alibaba/fastjson2/blob/main/docs/spring_support_cn.md
+
 ```xml
+
 <dependency>
     <groupId>com.alibaba.fastjson2</groupId>
-    <artifactId>fastjson2-extension</artifactId>
-    <version>${fastjson2.version}</version>
+    <artifactId>fastjson2-extension-spring5</artifactId>
+    <version>2.0.24</version>
+</dependency>
+
+or
+
+<dependency>
+    <groupId>com.alibaba.fastjson2</groupId>
+    <artifactId>fastjson2-extension-spring6</artifactId>
+    <version>2.0.24</version>
 </dependency>
 ```
 
