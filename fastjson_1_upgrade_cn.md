@@ -118,5 +118,14 @@ FASTJSON v2中有比较完善的扩展机制，如下：
 | com.alibaba.fastjson.serializer.SerializerFeature           | com.alibaba.fastjson2.JSONReader.Feature              |
 | com.alibaba.fastjson.parser.Feature                         | com.alibaba.fastjson2.JSONWriter.Feature              |
 
+## 4.4 SerializerFeature.UseISO8601DateFormat在fastjson2的替代方案
+
+fastjson2的JSONWriter.Feature没有和UseISO8601DateFormat的Feature，代替方法是使用format="iso8601"，如下：
+```java
+import com.alibaba.fastjson2.JSON;
+
+String format = "iso8601";
+JSON.toJSONString(obj, format);
+```
 
 
