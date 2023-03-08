@@ -6,8 +6,8 @@
 * 原生支持kotlin
 * 支持 JSON Schema https://github.com/alibaba/fastjson2/wiki/json_schema_cn
 * 统一文本和二进制API，在RPC、Redis场景也可以使用FASTJSON v2
-* 更安全，完全删除autoType白名单，解决fastjson 1多次发生的autotype安全问题 https://github.com/alibaba/fastjson2/wiki/fastjson2_autotype_cn
-* 新版本会长期维护，目标为下一个十年提供高性能JSON库，提需求能更快得到响应，提BUG也更快修复
+* 更安全，完全删除autoType白名单，提升安全性 https://github.com/alibaba/fastjson2/wiki/fastjson2_autotype_cn
+* 新版本会长期维护，目标为下一个时间提供高性能JSON库，提需求能更快得到响应，提BUG也更快修复
 
 ## 2. 如何升级
 
@@ -20,7 +20,7 @@ FASTJSON v2项目目前处于活跃状态，会不定期发布新版本，你可
 * 使用fastjson v2新的API
 
 ### 2.2. 兼容模式升级
-升级可以通过兼容模式升级，兼容模式不需要改代码，但在深度使用的场景，可能不是完全兼容的，通过这样的模式升级最简单，但请认证测试，遇到问题反馈到 [https://github.com/alibaba/fastjson2/issues](https://github.com/alibaba/fastjson2/issues)
+升级可以通过兼容模式升级，兼容模式不需要改代码，但在深度使用的场景，不能做到完全兼容，通过这样的模式升级虽然省事，请认证测试，遇到问题反馈到 [https://github.com/alibaba/fastjson2/issues](https://github.com/alibaba/fastjson2/issues)
 
 * 兼容模式Maven依赖
 ```xml
@@ -53,24 +53,12 @@ import com.alibaba.fastjson2.JSONArray;
 </dependency>
 ```
 
-如果你需要用到spring支持的功能，还需要依赖`fastjson2-extension-spring5`或者`fastjson2-extension-spring6`
-
-https://github.com/alibaba/fastjson2/blob/main/docs/spring_support_cn.md
-
+如果你需要用到spring支持的功能，还需要依赖`fastjson2-extension`
 ```xml
-
 <dependency>
     <groupId>com.alibaba.fastjson2</groupId>
-    <artifactId>fastjson2-extension-spring5</artifactId>
-    <version>2.0.24</version>
-</dependency>
-
-or
-
-<dependency>
-    <groupId>com.alibaba.fastjson2</groupId>
-    <artifactId>fastjson2-extension-spring6</artifactId>
-    <version>2.0.24</version>
+    <artifactId>fastjson2-extension</artifactId>
+    <version>${fastjson2.version}</version>
 </dependency>
 ```
 
@@ -94,8 +82,8 @@ JSONFactory.getDefaultObjectReaderProvider().addAutoTypeAccept("com.mycompany.xx
 FASTJSON v2中有比较完善的扩展机制，如下：
 * Annotation介绍 [https://alibaba.github.io/fastjson2/annotations_cn](https://alibaba.github.io/fastjson2/annotations_cn)
 * Annotation注入介绍 [https://alibaba.github.io/fastjson2/mixin_cn](https://alibaba.github.io/fastjson2/mixin_cn)
-* Feature介绍 [https://github.com/alibaba/fastjson2/wiki/features_cn](https://github.com/alibaba/fastjson2/wiki/features_cn)
-* 使用Mixin注入Anntation定制序列化和反序列化 [https://alibaba.github.io/fastjson2/mixin_cn](https://alibaba.github.io/fastjson2/mixin_cn)
+* Feature介绍 [https://alibaba.github.io/fastjson2/features_cn](https://alibaba.github.io/fastjson2/features_cn)
+* 使用Mixin注入Annotation定制序列化和反序列化 [https://alibaba.github.io/fastjson2/mixin_cn](https://alibaba.github.io/fastjson2/mixin_cn)
 * 实现ObjectWriter和ObjectReader实现定制序列化和反序列化 [https://alibaba.github.io/fastjson2/register_custom_reader_writer_cn](https://alibaba.github.io/fastjson2/register_custom_reader_writer_cn)
 
 ## 4.3. 常见的类扩展升级映射
@@ -118,6 +106,7 @@ FASTJSON v2中有比较完善的扩展机制，如下：
 | com.alibaba.fastjson.serializer.SerializerFeature           | com.alibaba.fastjson2.JSONReader.Feature              |
 | com.alibaba.fastjson.parser.Feature                         | com.alibaba.fastjson2.JSONWriter.Feature              |
 
+
 ## 4.4 SerializerFeature.UseISO8601DateFormat在fastjson2的替代方案
 
 fastjson2的JSONWriter.Feature没有和UseISO8601DateFormat的Feature，代替方法是使用format="iso8601"，如下：
@@ -128,4 +117,17 @@ String format = "iso8601";
 JSON.toJSONString(obj, format);
 ```
 
+## 4.5 ## SerializerFeature.DisableCircularReferenceDetect在fastjson2的替代方案
+在fastjson2中，代替的是JSONWriter.Feature.ReferenceDetection，但语义相反，缺省不一样。fastjson2中的JSONWriter.Feature.ReferenceDetection缺省是关闭的，而fastjson1是现实打开的。
 
+## 4.6 SerializerFeature.SortField在fastjson2的替代方案
+不需要，在fastjson2中，JSONObject继承自LinkedHashMap，不需要配置这个Feature
+
+## 4.7 SerializerFeature.WriteDateUseDateFormat在fastjson2的替代方案
+在fastjson2中的缺省行为就是使用dateFormat，如果要修改为成和fastjson 1.x一样的行为，需要配置format = "millis"，如下：
+```java
+import com.alibaba.fastjson2.JSON;
+
+String format = "millis";
+JSON.toJSONString(obj, format);
+```
