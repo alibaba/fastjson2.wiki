@@ -152,7 +152,7 @@ Bean bean = JSON.parseJSONObject(str, Bean.class);
 
 性能排序分别如下：
 ```java
-// ecs.c7.xlarge-oracle-jdk1.8.0_341_x64
+// ecs.c7.xlarge-oracle-jdk1.8.0_361_x64
 
       fastjson2 > jackson > gson  > fastjson1
 jdk8  100%        50.51%    42.48%  27.83%
@@ -273,7 +273,7 @@ gson不直接支持输入utf8Bytes，需要先构造字符串，性能只有fast
 
 性能排序如下：
 ```java
-// ecs.c7.xlarge-oracle-jdk1.8.0_341_x64
+// ecs.c7.xlarge-oracle-jdk1.8.0_361_x64
 
       fastjson2 > fastjson1 > jackson  > gson
 jdk8  100%        70.64%      55.14%     28.89%
@@ -451,7 +451,7 @@ String str = jsonObject.toJSONString();
 
 性能排序如下：
 ```java
-// ecs.c7.xlarge-oracle-jdk1.8.0_341_x64
+// ecs.c7.xlarge-oracle-jdk1.8.0_361_x64
 
       fastjson2 > jackson >   fastjson1  > gson
 jdk8  100%        78.39%      69.10%       39.00%
