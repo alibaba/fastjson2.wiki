@@ -460,7 +460,6 @@ jdk17 100%        72.75%      67.30%       20.93%
 ```
 
 
-## EishayWriteStringTree
 | aliyun ecs spec | jdk version 	|	fastjson2	|	fastjson1	|	jackson	|	gson |
 |-----|-----|----------|----------|----------|-----|
 | ecs.c7.xlarge | jdk1.8.0_361	|	1210.47	|	836.378 (69.1%)	|	948.87 (78.39%)	|	472.093 (39%) |
