@@ -441,7 +441,7 @@ jdk17 100%        51.49%      39.50%       12.57%
 
 ## 2.7 EishayWriteStringTree
 
-这个长江是JSONObject序列化成字符串， 这个是序列化最常用的场景之一。这个场景在fastjson中的代码如下：
+这个场景是JSONObject序列化成字符串， 这个是序列化最常用的场景之一。这个场景在fastjson中的代码如下：
 ```java
 JSONObject jsonObject = ...;
 String str = jsonObject.toJSONString();
@@ -494,4 +494,134 @@ jdk17 100%        72.75%      67.30%       20.93%
 | AppleM1Pro | graalvm-ee-java11-22.3.1	|	2308.892	|	1011.721 (43.82%)	|	1553.488 (67.28%)	|	804.692 (34.85%) |
 | AppleM1Pro | graalvm-ee-java17-22.3.1	|	2296.148	|	1100.832 (47.94%)	|	1575.639 (68.62%)	|	442.203 (19.26%) |
 
+
+## 2.8 EishayWriteBinaryAutoType
+
+这个场景是将JavaBean序列化成二进制格式并且带类型信息， 这个是代替Java/Hessian序列化的场景，代码如下：
+```java
+JSONB.toBytes(
+        mc,
+        JSONWriter.Feature.WriteClassName,
+        JSONWriter.Feature.IgnoreNoneSerializable,
+        JSONWriter.Feature.FieldBased,
+        JSONWriter.Feature.ReferenceDetection,
+        JSONWriter.Feature.WriteNulls,
+        JSONWriter.Feature.NotWriteDefaultValue,
+        JSONWriter.Feature.NotWriteHashMapArrayListClassName,
+        JSONWriter.Feature.WriteNameAsSymbol
+)
+```
+
+这个场景下，fastjson_jsonb的性能是hessian的4~5倍
+
+性能排序如下：
+```java
+// ecs.c7.xlarge-oracle-jdk1.8.0_361_x64
+
+      fastjson2_jsonb > fastjson2UTF8Bytes >   hessian  > javaSerialize
+jdk8  100%              114.53%                 26.16%     18.38%
+jdk11 100%              107.65%                 23.20%     15.11%
+jdk17 100%              107.24%                 18.81%     13.12%
+```
+
+下面是不同CPU不同JDK下的性能比较表格，第1列是阿里云机器规格，第2列是JDK的版本信息，第3列到第6列是不同库的JMH的Throughput数据，越大越好。
+第4列到第6列中的百分比是Throughput相比fastjson2的比，比如第三列的百分比是hessian/fastjson2_jsonb的百分数表示。
+
+
+| aliyun ecs spec | jdk version 	|	fastjson2JSONB	|	fastjson2UTF8Bytes	|	hessian	|	javaSerialize |
+|-----|-----|----------|----------|----------|-----|
+| ecs.c7.xlarge | jdk1.8.0_361	|	1291.535	|	1479.158 (114.53%)	|	337.889 (26.16%)	|	237.405 (18.38%) |
+| ecs.c7.xlarge | jdk-11.0.18	|	1428.065	|	1537.336 (107.65%)	|	331.241 (23.2%)	|	215.735 (15.11%) |
+| ecs.c7.xlarge | jdk-17.0.6	|	1693.082	|	1815.614 (107.24%)	|	318.398 (18.81%)	|	222.138 (13.12%) |
+| ecs.c7.xlarge | graalvm-ce-java11-22.3.1	|	1396.239	|	1751.419 (125.44%)	|	394.779 (28.27%)	|	220.306 (15.78%) |
+| ecs.c7.xlarge | graalvm-ce-java17-22.3.1	|	1595.988	|	1937.926 (121.42%)	|	403.981 (25.31%)	|	230.418 (14.44%) |
+| ecs.c7.xlarge | graalvm-ee-java11-22.3.1	|	1835.485	|	1869.377 (101.85%)	|	477.947 (26.04%)	|	241.992 (13.18%) |
+| ecs.c7.xlarge | graalvm-ee-java17-22.3.1	|	1888.25	|	1935.391 (102.5%)	|	484.813 (25.68%)	|	239.056 (12.66%) |
+| ecs.g8m.xlarge | jdk1.8.0_341_aarch64	|	1104.415	|	1271.763 (115.15%)	|	342.973 (31.05%)	|	206.399 (18.69%) |
+| ecs.g8m.xlarge | jdk-11.0.16_aarch64	|	1333.008	|	1340.094 (100.53%)	|	341.067 (25.59%)	|	221.196 (16.59%) |
+| ecs.g8m.xlarge | jdk-17.0.4_aarch64	|	1345.119	|	1338.188 (99.48%)	|	334.523 (24.87%)	|	200.052 (14.87%) |
+| ecs.g8m.xlarge | graalvm-ce-java11-22.3.1	|	1438.112	|	1421.519 (98.85%)	|	327.771 (22.79%)	|	196.688 (13.68%) |
+| ecs.g8m.xlarge | graalvm-ce-java17-22.3.1	|	1462.628	|	1238.75 (84.69%)	|	343.872 (23.51%)	|	188.163 (12.86%) |
+| ecs.g8m.xlarge | graalvm-ee-java11-22.3.1	|	1595.686	|	1586.706 (99.44%)	|	376.571 (23.6%)	|	225.757 (14.15%) |
+| ecs.g8m.xlarge | graalvm-ee-java17-22.3.1	|	1620.882	|	1407.184 (86.82%)	|	388.458 (23.97%)	|	220.251 (13.59%) |
+| OrangePi5 | jdk1.8.0_361	|	670.145	|	787.483 (117.51%)	|	182.971 (27.3%)	|	121.381 (18.11%) |
+| OrangePi5 | jdk-11.0.18	|	765.039	|	854.113 (111.64%)	|	187.995 (24.57%)	|	132.902 (17.37%) |
+| OrangePi5 | jdk-17.0.6	|	784.785	|	857.41 (109.25%)	|	200.916 (25.6%)	|	130.687 (16.65%) |
+| OrangePi5 | zulu8.68.0.21-ca-jdk8.0.362-linux_aarch64	|	695.575	|	783.995 (112.71%)	|	186.741 (26.85%)	|	121.849 (17.52%) |
+| OrangePi5 | zulu11.62.17-ca-jdk11.0.18-linux_aarch64	|	786.712	|	908.625 (115.5%)	|	198.441 (25.22%)	|	133.281 (16.94%) |
+| OrangePi5 | zulu17.40.19-ca-jdk17.0.6-linux_aarch64	|	781.496	|	841.561 (107.69%)	|	213.961 (27.38%)	|	132.455 (16.95%) |
+| OrangePi5 | graalvm-ce-java11-22.3.1	|	785.729	|	911.11 (115.96%)	|	115.633 (14.72%)	|	113.07 (14.39%) |
+| OrangePi5 | graalvm-ce-java17-22.3.1	|	804.7	|	927.335 (115.24%)	|	168.707 (20.97%)	|	107.005 (13.3%) |
+| OrangePi5 | graalvm-ee-java11-22.3.1	|	873.84	|	1060.122 (121.32%)	|	206.628 (23.65%)	|	131.239 (15.02%) |
+| OrangePi5 | graalvm-ee-java17-22.3.1	|	899.851	|	1069.621 (118.87%)	|	222.86 (24.77%)	|	127.619 (14.18%) |
+| AppleM1Pro | zulu-8.jdk	|	2486.244	|	2808.383 (112.96%)	|	616.722 (24.81%)	|	437.507 (17.6%) |
+| AppleM1Pro | zulu-11.jdk	|	2911.123	|	3046.631 (104.65%)	|	678.153 (23.3%)	|	434.057 (14.91%) |
+| AppleM1Pro | zulu-17.jdk	|	2944.208	|	3062.764 (104.03%)	|	690.683 (23.46%)	|	445.123 (15.12%) |
+| AppleM1Pro | graalvm-ce-java11-22.3.1	|	2408.305	|	2933.396 (121.8%)	|	424.785 (17.64%)	|	379.246 (15.75%) |
+| AppleM1Pro | graalvm-ce-java17-22.3.1	|	3046.257	|	2990.2 (98.16%)	|	691.908 (22.71%)	|	384.065 (12.61%) |
+| AppleM1Pro | graalvm-ee-java11-22.3.1	|	3553.814	|	3491.858 (98.26%)	|	829.438 (23.34%)	|	484.086 (13.62%) |
+| AppleM1Pro | graalvm-ee-java17-22.3.1	|	3576.012	|	3498.38 (97.83%)	|	836.026 (23.38%)	|	477.541 (13.35%) |
+
+# 2.9 EishayParseBinaryAutoType
+这个场景是JavaBean二进制带类型信息反序列化的场景， 这个是代替Java/Hessian反序列化的场景，代码如下：
+
+```java
+JSONB.parseObject(
+        fastjson2JSONBBytes,
+        Object.class,
+        JSONReader.Feature.SupportAutoType,
+        JSONReader.Feature.IgnoreNoneSerializable,
+        JSONReader.Feature.UseDefaultConstructorAsPossible,
+        JSONReader.Feature.UseNativeObject,
+        JSONReader.Feature.FieldBased)
+```
+
+这个场景下，fastjson2二进制格式性能是hessian的5~8倍，是Java序列化的30~40倍
+
+性能排序如下：
+```java
+// ecs.c7.xlarge-oracle-jdk1.8.0_361_x64
+
+      fastjson2_jsonb > fastjson2JSONB_autoTypeFilter >   hessian  > javaSerialize
+jdk8  100%              95.97%                            20.29%     3.29%
+jdk11 100%              85.03%                            13.21%     2.61%
+jdk17 100%              81.94%                            11.95%     2.47%
+```
+
+下面是不同CPU不同JDK下的性能比较表格，第1列是阿里云机器规格，第2列是JDK的版本信息，第3列到第6列是不同库的JMH的Throughput数据，越大越好。
+第4列到第6列中的百分比是Throughput相比fastjson2的比，比如第三列的百分比是hessian/fastjson2_jsonb的百分数表示。
+
+| aliyun ecs spec | jdk version 	|	fastjson2JSONB	|	fastjson2JSONB_autoTypeFilter	|	hessian	|	javaSerialize |
+|-----|-----|----------|----------|----------|-----|
+| ecs.c7.xlarge | jdk1.8.0_361	|	1422.034	|	1364.731 (95.97%)	|	288.511 (20.29%)	|	46.836 (3.29%) |
+| ecs.c7.xlarge | jdk-11.0.18	|	1915.518	|	1628.745 (85.03%)	|	252.958 (13.21%)	|	49.918 (2.61%) |
+| ecs.c7.xlarge | jdk-17.0.6	|	2182.57	|	1788.478 (81.94%)	|	260.831 (11.95%)	|	53.998 (2.47%) |
+| ecs.c7.xlarge | graalvm-ce-java11-22.3.1	|	1946.455	|	1819.101 (93.46%)	|	244.481 (12.56%)	|	48.71 (2.5%) |
+| ecs.c7.xlarge | graalvm-ce-java17-22.3.1	|	2163.645	|	1999.622 (92.42%)	|	243.163 (11.24%)	|	53.245 (2.46%) |
+| ecs.c7.xlarge | graalvm-ee-java11-22.3.1	|	2497.174	|	2366.851 (94.78%)	|	340.038 (13.62%)	|	52.586 (2.11%) |
+| ecs.c7.xlarge | graalvm-ee-java17-22.3.1	|	2173.272	|	2126.769 (97.86%)	|	406.181 (18.69%)	|	56.769 (2.61%) |
+| ecs.g8m.xlarge | jdk1.8.0_341_aarch64	|	1197.997	|	1079.51 (90.11%)	|	221.253 (18.47%)	|	42.356 (3.54%) |
+| ecs.g8m.xlarge | jdk-11.0.16_aarch64	|	1603.91	|	1565.631 (97.61%)	|	213.897 (13.34%)	|	41.488 (2.59%) |
+| ecs.g8m.xlarge | jdk-17.0.4_aarch64	|	1668.87	|	1596.504 (95.66%)	|	220.028 (13.18%)	|	41.345 (2.48%) |
+| ecs.g8m.xlarge | graalvm-ce-java11-22.3.1	|	1755.044	|	1595.831 (90.93%)	|	178.006 (10.14%)	|	40.116 (2.29%) |
+| ecs.g8m.xlarge | graalvm-ce-java17-22.3.1	|	1830.315	|	1654.022 (90.37%)	|	182.033 (9.95%)	|	41.061 (2.24%) |
+| ecs.g8m.xlarge | graalvm-ee-java11-22.3.1	|	2019.136	|	1792.204 (88.76%)	|	308.212 (15.26%)	|	44.665 (2.21%) |
+| ecs.g8m.xlarge | graalvm-ee-java17-22.3.1	|	1851.247	|	1782.03 (96.26%)	|	344.444 (18.61%)	|	41.849 (2.26%) |
+| OrangePi5 | jdk1.8.0_361	|	635.463	|	637.63 (100.34%)	|	132.544 (20.86%)	|	26.736 (4.21%) |
+| OrangePi5 | jdk-11.0.18	|	808.881	|	792.967 (98.03%)	|	135.712 (16.78%)	|	26.256 (3.25%) |
+| OrangePi5 | jdk-17.0.6	|	829.524	|	837.154 (100.92%)	|	154.807 (18.66%)	|	29.375 (3.54%) |
+| OrangePi5 | zulu8.68.0.21-ca-jdk8.0.362-linux_aarch64	|	638.954	|	635.161 (99.41%)	|	151.588 (23.72%)	|	26.268 (4.11%) |
+| OrangePi5 | zulu11.62.17-ca-jdk11.0.18-linux_aarch64	|	812.588	|	796.373 (98%)	|	138.747 (17.07%)	|	26.637 (3.28%) |
+| OrangePi5 | zulu17.40.19-ca-jdk17.0.6-linux_aarch64	|	832.33	|	842.515 (101.22%)	|	154.06 (18.51%)	|	29.019 (3.49%) |
+| OrangePi5 | graalvm-ce-java11-22.3.1	|	936.106	|	725.177 (77.47%)	|	109.969 (11.75%)	|	25.765 (2.75%) |
+| OrangePi5 | graalvm-ce-java17-22.3.1	|	1003.736	|	903.315 (90%)	|	120.538 (12.01%)	|	27.393 (2.73%) |
+| OrangePi5 | graalvm-ee-java11-22.3.1	|	1078.773	|	950.072 (88.07%)	|	170.881 (15.84%)	|	28.532 (2.64%) |
+| OrangePi5 | graalvm-ee-java17-22.3.1	|	1246.679	|	1028.082 (82.47%)	|	207.444 (16.64%)	|	29.796 (2.39%) |
+| AppleM1Pro | zulu-8.jdk	|	2543.596	|	2400.162 (94.36%)	|	382.938 (15.05%)	|	58.475 (2.3%) |
+| AppleM1Pro | zulu-11.jdk	|	3104.45	|	2856.737 (92.02%)	|	378.538 (12.19%)	|	61.46 (1.98%) |
+| AppleM1Pro | zulu-17.jdk	|	3204.135	|	2958.608 (92.34%)	|	328.21 (10.24%)	|	67.91 (2.12%) |
+| AppleM1Pro | graalvm-ce-java11-22.3.1	|	3282.771	|	2295.789 (69.93%)	|	277.959 (8.47%)	|	57.119 (1.74%) |
+| AppleM1Pro | graalvm-ce-java17-22.3.1	|	3157.392	|	2938.32 (93.06%)	|	277.677 (8.79%)	|	63.104 (2%) |
+| AppleM1Pro | graalvm-ee-java11-22.3.1	|	3316.959	|	3204.476 (96.61%)	|	515.237 (15.53%)	|	62.465 (1.88%) |
+| AppleM1Pro | graalvm-ee-java17-22.3.1	|	3330.798	|	3331.443 (100.02%)	|	671.593 (20.16%)	|	69.338 (2.08%) |
 
