@@ -17,6 +17,7 @@
 cs.c7a.xlarge
 ecs.g8m.xlarge
 Orange Pi 5
+AppleM1Pro
 ```
 
 ### ecs.c7.xlarge
