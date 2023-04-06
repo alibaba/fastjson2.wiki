@@ -2,8 +2,8 @@
 
 # 1. 测试环境
 ## 1.1 各个库的版本
-* fastjson2 2.0.15
-* fastjson1 1.0.83
+* fastjson2 2.0.27
+* fastjson1 1.1.83
 * jackson 2.13.4
 * gson 2.9.1
 * kryo 5.3.0
