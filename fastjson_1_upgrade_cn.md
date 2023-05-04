@@ -131,3 +131,14 @@ import com.alibaba.fastjson2.JSON;
 String format = "millis";
 JSON.toJSONString(obj, format);
 ```
+
+## 4.8 全局配置
+在fastjson 1.x中，通过JSON.DEFAULT_GENERATE_FEATURE和JSON.DEFAULT_PARSER_FEATURE配置全局选项。这个在fastjson 2中的替代方案是：
+```java
+class JSON {
+    static void config(JSONReader.Feature... features);
+    static void config(JSONWriter.Feature... features);
+}
+```
+
+
