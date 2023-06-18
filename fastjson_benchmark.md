@@ -79,7 +79,7 @@ Bean bean = JSON.parseJSONObject(str, Bean.class);
 
 性能排序如下：
 ```java
-// aliyun_ecs.g8i.large
+// aliyun_ecs.g8i.large jdk-11.0.19
 
       fastjson2 > fastjson1 > jackson > gson
 jdk8  100%        85%         41.67%    37.08%
@@ -124,7 +124,7 @@ Bean bean = JSON.parseJSONObject(str, Bean.class);
 
 性能排序分别如下：
 ```java
-// aliyun_ecs.g8i.large
+// aliyun_ecs.g8i.large jdk-11.0.19
 
       fastjson2 > jackson > gson  > fastjson1
 jdk8  100%        50.31%    47.97%  30.03%
@@ -166,7 +166,7 @@ fastjson2在这个场景也表现了远超fastjson1/jackson/gson的性能。
 
 性能排序如下：
 ```java
-// aliyun_ecs.g8i.large
+// aliyun_ecs.g8i.large jdk-11.0.19
 
       fastjson2 > fastjson1 > jackson  > gson
 jdk8  100%        54.31%      53.78%     38.68%
@@ -210,7 +210,7 @@ gson不直接支持输入utf8Bytes，需要先构造字符串，性能只有fast
 
 性能排序如下：
 ```java
-// aliyun_ecs.g8i.large
+// aliyun_ecs.g8i.large jdk-11.0.19
 
       fastjson2 > fastjson1 > jackson  > gson
 jdk8  100%        76.55%      49.58%     37.17%
@@ -251,7 +251,7 @@ String str = JSON.toJSONString(bean);
 
 性能排序如下：
 ```java
-// aliyun_ecs.g8i.large
+// aliyun_ecs.g8i.large jdk-11.0.19
 
       fastjson2 > jackson >   fastjson1  > gson
 jdk8  100%        66.86%      46.91%       29.33%
@@ -294,7 +294,7 @@ byte[] utf8Bytes = JSON.toJSONBytes(bean);
 
 性能排序如下：
 ```java
-// aliyun_ecs.g8i.large
+// aliyun_ecs.g8i.large jdk-11.0.19
 
       fastjson2 > jackson >   fastjson1  > gson
 jdk8  100%        61.94%      44.83%       28.00%
@@ -333,7 +333,7 @@ String str = jsonObject.toJSONString();
 
 性能排序如下：
 ```java
-// aliyun_ecs.g8i.large
+// aliyun_ecs.g8i.large jdk-11.0.19
 
       fastjson2 > jackson >   fastjson1  > gson
 jdk8  100%        60.01%      60.00%       33.35%
@@ -380,7 +380,7 @@ JSONB.toBytes(
 
 性能排序如下：
 ```java
-// aliyun_ecs.g8i.large
+// aliyun_ecs.g8i.large jdk-11.0.19
 
       fastjson2_jsonb > hessian  > javaSerialize
 jdk8  100%              25.87%     15.56%
@@ -426,7 +426,7 @@ JSONB.parseObject(
 
 性能排序如下：
 ```java
-// aliyun_ecs.g8i.large
+// aliyun_ecs.g8i.large jdk-11.0.19
 
       fastjson2_jsonb > hessian  > javaSerialize
 jdk8  100%              17.82%     3.08%
