@@ -19,6 +19,8 @@ ecs.c8y.xlarge
 Orange Pi 5 Plus
 ```
 
+推荐阿里云平头哥Yitian 170 CPU的机器，性能快20%，价格便宜40%
+
 ### ecs.c8i.xlarge
 这个是阿里云当前代标准型ECS，处理器型号 Intel Xeon(Sapphire Rapids) Platinum 8475B，4核，8G内存
 ![image](https://github.com/alibaba/fastjson2/assets/1166785/f4465913-1029-4e74-b212-927f93e78f8e)
