@@ -6,7 +6,7 @@ FASTJSON支持AutoType功能，这个功能在序列化的JSON字符串中带上
 ## 2. AutoType安全机制介绍
 * 必须显式打开才能使用。和fastjson 1.x不一样，fastjson 1.x为了兼容有一个白名单，在fastjson 2中，没有任何白名单，也不包括任何Exception类的白名单，必须显式打开才能使用。这可以保证缺省配置下是安全的。
 * 支持配置safeMode，在safeMode打开后，显式传入AutoType参数也不起作用
-* 显式打开不推荐，打开后会有反序列化安全，打开AutoType不应该在暴露在公网的场景下使用。建议参照本文中的第5点代替AutoType功能。
+* 显式打开不推荐，打开后会有反序列化风险，打开AutoType不应该在暴露在公网的场景下使用。建议参照本文中的第5点代替AutoType功能。
 
 
 ## 3. AutoType功能使用介绍
