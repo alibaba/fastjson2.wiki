@@ -1,18 +1,18 @@
 # FASTJSON 2 Autotype机制介绍
 
 ## 1. AutoType功能介绍
-FASTJSON支持AutoType功能，这个功能在序列化的JSON字符串中带上类型信息，在反序列化时，不需要传入类型，实现自动类型识别。
+FASTJSON支持AutoType功能，这个功能会在序列化的JSON字符串中带上类型信息，在反序列化时，不需要传入类型，实现自动类型识别。
 
 ## 2. AutoType安全机制介绍
 * 必须显式打开才能使用。和fastjson 1.x不一样，fastjson 1.x为了兼容有一个白名单，在fastjson 2中，没有任何白名单，也不包括任何Exception类的白名单，必须显式打开才能使用。这可以保证缺省配置下是安全的。
-* 支持配置safeMode，在safeMode打开后，显式传入AutoType参数也不起作用
-* 显式打开不推荐，打开后会有反序列化风险，打开AutoType不应该在暴露在公网的场景下使用。建议参照本文中的第5点代替AutoType功能。
+* 支持配置safeMode，在safeMode打开后，显式传入AutoType参数也不起作用。
+* 显式打开后，会经过内置黑名单过滤。该黑名单能拦截大部分常见风险，这个机制不能保证绝对安全，打开AutoType不应该在暴露在公网的场景下使用。
 
 
 ## 3. AutoType功能使用介绍
 
-### 3.1 序列化带上类型信息
-序列化是带上类型信息，需要使用JSONWriter.Feature.WriteClassName。比如：
+### 3.1 序列化时带上类型信息
+如果需要序列化时带上类型信息，需要使用JSONWriter.Feature.WriteClassName。比如：
 ```java
 Bean bean = ...;
 String jsonString = JSON.toJSONString(bean, JSONWriter.Feature.WriteClassName);
@@ -25,22 +25,20 @@ String jsonString = JSON.toJSONString(bean, JSONWriter.Feature.WriteClassName, J
 ```
 
 
-### 3.2 反序列化打开AutoType功能支持自动类型
+### 3.2 反序列化时打开AutoType功能以支持自动类型
 ```java
 Bean bean = (Bean) JSON.parseObject(jsonString, Object.class, JSONReader.Feature.SupportAutoType);
-
 ```
 
-
 ## 4. 配置safeMode
-配置SafeMode是完全禁用autotype功能，如果程序中显示指定也不行
+配置SafeMode会完全禁用AutoType功能，如果程序中显式指定类型，AutoType功能也不会生效。
 ### 4.1 JVM启动参数配置
 ```
 -Dfastjson2.parser.safeMode=true
 ```
 
 ## 5. 使用AutoTypeFilter在不打开AutoTypeSupport时实现自动类型
-当打开AutoTypeSupport是不安全的，下面有一种办法是控制当前调用的AutoType支持范围，避免全局打开，这个更安全。
+当打开AutoTypeSupport，虽然内置了一个比较广泛的黑名单，但仍然是不够安全的。下面有一种办法是控制当前调用的AutoType支持范围，避免全局打开，这个更安全。
 ```java
 public class FastJsonRedisSerializer<T> implements RedisSerializer<T> {
     static final Filter autoTypeFilter = JSONReader.autoTypeFilter(
@@ -73,4 +71,3 @@ public class FastJsonRedisSerializer<T> implements RedisSerializer<T> {
     }
 }
 ```
-
