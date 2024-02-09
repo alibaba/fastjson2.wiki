@@ -3,7 +3,15 @@
 
 # 2. fastjson2支持输入和输入为byte[]么？
 支持，fastjson2序列化支持输出为char[]和byte[]。不需要将byte[]转成String再做parse，可以提升性能。使用如下：
+
+* 从byte[]反序列化
 ```java
 byte[] utf8 = ...;
-JSON.parseObject(utf8, Bean.class);
+Bean bean = JSON.parseObject(utf8, Bean.class);
+```
+
+* 序列化为utf8 bytes
+```java
+Bean bean = ...;
+byte[] utf8 = JSON.toBytes(bean);
 ```
