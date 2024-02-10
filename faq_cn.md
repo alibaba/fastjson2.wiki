@@ -60,3 +60,11 @@ assertEquals("\"12-13-14\"", JSON.toJSONString(ldt, "HH-mm-ss"));
 assertEquals("1325477594000", JSON.toJSONString(ldt, "millis"));
 assertEquals("1325477594", JSON.toJSONString(ldt, "unixtime"));
 ```
+
+* 使用JSONField Annotation自定义字段的序列化格式
+```java
+public static class Bean {
+    @JSONField(format = "yyyy-MM-dd")
+    public Date date;
+}
+```
