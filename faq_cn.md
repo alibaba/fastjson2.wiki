@@ -81,3 +81,14 @@ assertEquals(
         "\"9007199254740992\"",
         JSON.toJSONString(9007199254740992L, JSONWriter.Feature.BrowserCompatible));
 ```
+
+# Q7. 如何解决返回JSON数据中带XSS攻击脚本的问题
+使用JSONWriter.Feature.BrowserSecure能自动将存在XSS攻击风险的文本做转义，如下：
+
+```java
+assertEquals("\"<script>alert('XSS');</script>\"",
+        JSON.toJSONString("<script>alert('XSS');</script>"));
+
+assertEquals("\"\\u003cscript\\u003ealert\\u0028'XSS'\\u0029;\\u003c/script\\u003e\"",
+        JSON.toJSONString("<script>alert('XSS');</script>", JSONWriter.Feature.BrowserSecure));
+```
