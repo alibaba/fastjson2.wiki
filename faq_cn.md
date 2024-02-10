@@ -68,3 +68,16 @@ public static class Bean {
     public Date date;
 }
 ```
+
+# Q6. 如何解决返回较大整数javascript丢失精度问题
+当返回的整数大于9007199254740991或者小于-9007199254740991时，在javascript中会丢失精度。此时使用JSONWriter.Feature.BrowserCompatible能自动将数值变成字符串返回，解决精度问题。
+
+```java
+assertEquals(
+        "9007199254740992",
+        JSON.toJSONString(9007199254740992L));
+
+assertEquals(
+        "\"9007199254740992\"",
+        JSON.toJSONString(9007199254740992L, JSONWriter.Feature.BrowserCompatible));
+```
