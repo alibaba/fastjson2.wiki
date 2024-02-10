@@ -17,9 +17,12 @@ fastjson2会将每个版本发布到Maven中央仓库，你可以在 https://rep
 ```
 
 # Q2. fastjson2支持的JDK版本有哪些？
-fastjson2支持JDK 8+，每次构建都会验证在JDK 8/11/17/21三个JDK LTS版本上验证，保证兼容。
 
-在 https://github.com/alibaba/fastjson2/blob/main/.github/workflows/ci.yaml 中可以看到每次fastjson2发布构建验证的JDK版本列表
+fastjson2最低支持JDK 8，同时支持JDK 16引入的Record，不需要配置任何启动参数运行在JDK 17/21上。
+
+每次构建都会验证在JDK 8/11/17/21三个JDK LTS版本上验证，保证兼容。在 https://github.com/alibaba/fastjson2/blob/main/.github/workflows/ci.yaml 中可以看到每次fastjson2发布构建验证的JDK版本列表。
+
+
 
 # Q3. fastjson2支持Android么？
 fastjson2有针对android优化过的版本，分别是android5和android8版本，其中android8版本支持java.time和Optional，其余功能一样。android版本和标准版本的区别是，去掉一些android上不常用的能力，优化首次执行时间，还有就是针对android运行环境优化性能。fastjson2在2.0.46.android之后的版本，在Android环境性能提升明显。
