@@ -70,7 +70,7 @@ byte[] utf8 = JSON.toBytes(bean);
 # Q5. fastjson2是否兼容Jackson的Annotation？
 fastjson2为了方便Jackson用户迁移，提供了对Jackson常用的Annotation的支持。
 
-Q6. 如何自定义日期格式
+# Q6. 如何自定义日期格式
 fastjson2反序列化时会自动识别大多数日期格式，同时也支持自定义日期格式。
 
 * 序列化时支持自定义格式
