@@ -115,3 +115,12 @@ assertEquals("\"<script>alert('XSS');</script>\"",
 assertEquals("\"\\u003cscript\\u003ealert\\u0028'XSS'\\u0029;\\u003c/script\\u003e\"",
         JSON.toJSONString("<script>alert('XSS');</script>", JSONWriter.Feature.BrowserSecure));
 ```
+
+# Q9. 如何做全局配置
+可以通过JSON.config方法配置序列化和反序列化Feature，比如：
+
+```java
+JSON.config(JSONWriter.Feature.WriteNulls);
+
+JSON.config(JSONReader.Feature.IgnoreNullPropertyValue);
+```
