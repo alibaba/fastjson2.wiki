@@ -36,3 +36,6 @@ fastjson2提供了android版本。
 Android 34版本才引入JEP 254 CompactStrings ( https://openjdk.org/jeps/254 ) , 所以在android 33以及之前版本，构造字符串使用new String(byte[], StandardCharsets.ISO_8859_1)会很慢。
 
 fastjson 2.0.46的Android兼容版本做了这个优化，在android上性能明显提升。
+
+# 首次运行优化
+Android版本和服务器版本不同，Android版本对首次运行的性能有要求，fastjson2在首次运行方面做了很多优化，包括去除不必要的静态初始化，减少对反射的调用等。
