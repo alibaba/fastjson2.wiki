@@ -42,6 +42,7 @@ Bean parsed = JSONB.parseObject(bytes, Bean.class, JSONReader.Feature.SupportArr
 ```
 
 # 4. 推荐使用Feature
+以下是Apache Dubbo使用的Features，供参考
 ```java
 // 序列化使用的Features
 JSONWriter.Feature[] wirterFeatures = new JSONWriter.Feature[] {
