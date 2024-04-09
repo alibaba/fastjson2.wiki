@@ -41,7 +41,30 @@ byte[] bytes = JSONB.toBytes(bean， JSONWriter.Feature.BeanToArray);
 Bean parsed = JSONB.parseObject(bytes, Bean.class, JSONReader.Feature.SupportArrayToBean);
 ```
 
-# 4. 将JSONB bytes转成JSON格式
+# 4. 推荐使用Feature
+```
+// 序列化使用的Features
+JSONWriter.Feature[] wirterFeatures = new JSONWriter.Feature[] {
+	JSONWriter.Feature.WriteClassName, 
+	JSONWriter.Feature.FieldBased,
+	JSONWriter.Feature.ErrorOnNoneSerializable, 
+	JSONWriter.Feature.ReferenceDetection,
+	JSONWriter.Feature.WriteNulls, 
+	JSONWriter.Feature.NotWriteDefaultValue,
+	JSONWriter.Feature.NotWriteHashMapArrayListClassName
+};
+
+// 反序列化使用的Features
+JSONReader.Feature[] features = new JSONReader.Feature[] {
+	JSONReader.Feature.UseDefaultConstructorAsPossible,
+	JSONReader.Feature.ErrorOnNoneSerializable, 
+	JSONReader.Feature.IgnoreAutoTypeNotMatch,
+	JSONReader.Feature.UseNativeObject, 
+	JSONReader.Feature.FieldBased	
+};
+```
+
+# 5. 将JSONB bytes转成JSON格式
 二进制的JSONB格式可以转成JSON，可以方便诊断问题。
 ```java
 Bean bean = ...;
