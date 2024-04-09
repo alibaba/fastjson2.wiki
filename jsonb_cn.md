@@ -1,4 +1,4 @@
-fastjson2提供了一个二进制的格式 [jsonb](https://github.com/alibaba/fastjson2/wiki/jsonb_format_cn)，可以提供高性能高压缩比的二进制序列化能力。
+fastjson2提供了一个二进制的格式 [jsonb](https://github.com/alibaba/fastjson2/wiki/jsonb_format_cn)，可以提供高性能高压缩比的二进制序列化能力。jsonb是[apache dubbo](https://github.com/apache/dubbo)的缺省序列化协议，jsonb可以转换为json格式，方便诊断分析。
 
 # 1. 需要自定类型的JavaBean序列化和反序列化
 这种情况，序列化的结果中，将不会带类型信息，反序列化是需要指定类型。
