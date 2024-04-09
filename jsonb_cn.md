@@ -42,7 +42,7 @@ Bean parsed = JSONB.parseObject(bytes, Bean.class, JSONReader.Feature.SupportArr
 ```
 
 # 4. 推荐使用Feature
-```
+```java
 // 序列化使用的Features
 JSONWriter.Feature[] wirterFeatures = new JSONWriter.Feature[] {
 	JSONWriter.Feature.WriteClassName, 
