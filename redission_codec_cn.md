@@ -11,7 +11,7 @@ Codec放在fastjson2-extension中，需要如下的Maven配置，具体使用时
 ```
 
 # 2. JSON Codec
-FASTJSON2支持自动类型，需要手工配置auoTypeFilter，如下：
+FASTJSON2支持自动类型，需要手工配置[autoTypeFilter](https://github.com/alibaba/fastjson2/wiki/fastjson2_autotype_cn)，如下：
 ```java
 import com.alibaba.fastjson2.support.redission.JSONCodec;
 
