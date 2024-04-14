@@ -34,6 +34,7 @@ Bean decoded = (Bean) codec.getValueDecoder()
 assertEquals(bean.name, decoded.name);
 ```
 
+
 # 3. JSONB Codec
 JSONB是二进制协议，常用配置是FieldBased，如下：
 ```java
@@ -57,3 +58,6 @@ Bean decoded = (Bean) codec.getValueDecoder()
         .decode(encoded, null);
 assertEquals(bean.name, decoded.name);
 ```
+
+# 4. 相关链接
+autoTypeFilter介绍 https://github.com/alibaba/fastjson2/wiki/fastjson2_autotype_cn
