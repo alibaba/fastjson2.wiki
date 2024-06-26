@@ -37,7 +37,7 @@ public static class Function {
 
 FASTJSON2在2.0.52版本之后，提供了一个快捷的配置方式，能简化处理代码，如下：
 
-```
+```java
 public static class Bean3 {
     // 这里配置需要，当反序列化输入JSONArray时，会用JSONArray中的每个元素的Key当做Map的Key来构造Map
     @JSONField(arrayToMapKey = "name")
@@ -46,7 +46,7 @@ public static class Bean3 {
 ```
 
 当需要处理重复时，则可以这样
-```
+```java
 public static class Bean3 {
     // arrayToMapDuplicateHandler配置重复处理器，需要是BiConsumer的派生类
     @JSONField(arrayToMapKey = "name", arrayToMapDuplicateHandler = FunctionDuplicateHandler.class)
