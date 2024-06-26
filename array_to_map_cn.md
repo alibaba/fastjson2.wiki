@@ -1,3 +1,5 @@
+# JSONField支持配置arrayToMapKey，支持将JSON数组映射到Map类型字段
+
 当我们的输入JSON是一个数组，但字段类型是Map，如下的场景：
 
 ```json
