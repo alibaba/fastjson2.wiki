@@ -33,7 +33,7 @@ public static class Function {
 }
 ```
 
-FASTJSON2在2.0.52版本之后，提供了一个快捷的配置方式，如下：
+FASTJSON2在2.0.52版本之后，提供了一个快捷的配置方式，能简化处理代码，如下：
 
 ```
 public static class Bean3 {
