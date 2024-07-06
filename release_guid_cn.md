@@ -7,7 +7,7 @@
 4. 准备release notes
 5. 发布到maven仓库
 
-## 2. 如果跑benchmark
+## 2. 跑benchmark
 1. 通知相关机器维护者准备环境
 2. 登录机器机器更新代码并且构建
 ```
