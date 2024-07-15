@@ -5,7 +5,7 @@
 ```json
 {
     "functions":[
-        {"name": "concat", "category": ["Array","String"],},
+        {"name": "concat", "category": ["Array","String"]},
         {"name": "count",  "category": "aggregate"},
         {"name": "count",  "category": "window"}
     ]
