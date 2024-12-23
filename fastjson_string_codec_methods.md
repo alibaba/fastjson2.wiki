@@ -650,8 +650,9 @@ EncodeUTF8Benchmark.unsafeEncodeUTF8  thrpt    5  34508.606 ±   55.510  ops/ms
 public static int encodeUTF8(byte[] src, int offset, int len, byte[] dst, int dp) {
     int sl = offset + len;
     while (offset < sl) {
-        byte b0 = src[offset++];
-        byte b1 = src[offset++];
+        byte b0 = src[offset    ];
+        byte b1 = src[offset + 1];
+        offset += 2;
 
         if (b1 == 0 && b0 >= 0) {
             dst[dp++] = b0;
@@ -690,17 +691,19 @@ public static int encodeUTF8(byte[] src, int offset, int len, byte[] dst, int dp
                 if (uc < 0) {
                     dst[dp++] = (byte) '?';
                 } else {
-                    dst[dp++] = (byte) (0xf0 | ((uc >> 18)));
-                    dst[dp++] = (byte) (0x80 | ((uc >> 12) & 0x3f));
-                    dst[dp++] = (byte) (0x80 | ((uc >> 6) & 0x3f));
-                    dst[dp++] = (byte) (0x80 | (uc & 0x3f));
+                    dst[dp    ] = (byte) (0xf0 | ((uc >> 18)));
+                    dst[dp + 1] = (byte) (0x80 | ((uc >> 12) & 0x3f));
+                    dst[dp + 2] = (byte) (0x80 | ((uc >> 6) & 0x3f));
+                    dst[dp + 3] = (byte) (0x80 | (uc & 0x3f));
+                    dp += 4;
                     offset++; // 2 chars
                 }
             } else {
                 // 3 bytes, 16 bits
-                dst[dp++] = (byte) (0xe0 | ((c >> 12)));
-                dst[dp++] = (byte) (0x80 | ((c >> 6) & 0x3f));
-                dst[dp++] = (byte) (0x80 | (c & 0x3f));
+                dst[dp    ] = (byte) (0xe0 | ((c >> 12)));
+                dst[dp + 1] = (byte) (0x80 | ((c >> 6) & 0x3f));
+                dst[dp + 2] = (byte) (0x80 | (c & 0x3f));
+                dp += 3;
             }
         }
     }
