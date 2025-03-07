@@ -18,3 +18,13 @@ countUniqueUsersWithDefaultProfile_simdjson        thrpt    5  3.863 ? 0.032  op
 countUniqueUsersWithDefaultProfile_simdjsonPadded  thrpt    5  4.121 ? 0.012  ops/ms
 countUniqueUsersWithDefaultProfile_wast            thrpt    5  4.887 ? 0.014  ops/ms
 ```
+
+## aws c5.xlarge
+```
+Benchmark                                           Mode  Cnt  Score   Error   Units
+countUniqueUsersWithDefaultProfile_fastjson        thrpt    5  3.414 ? 0.007  ops/ms
+countUniqueUsersWithDefaultProfile_jackson         thrpt    5  0.697 ? 0.001  ops/ms
+countUniqueUsersWithDefaultProfile_simdjson        thrpt    5  2.146 ? 0.004  ops/ms
+countUniqueUsersWithDefaultProfile_simdjsonPadded  thrpt    5  2.235 ? 0.082  ops/ms
+countUniqueUsersWithDefaultProfile_wast            thrpt    5  3.740 ? 0.007  ops/ms
+```
