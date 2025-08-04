@@ -131,3 +131,11 @@ import com.alibaba.fastjson2.JSON;
 String format = "millis";
 JSON.toJSONString(obj, format);
 ```
+
+也可以使用2.0.58增加的`JSONWriter.Feature.WriterUtilDateAsMillis`，如下：
+```java
+import static com.alibaba.fastjson2.JSONWriter.Feature.WriterUtilDateAsMillis;
+
+JSON.toJSONString(obj, WriterUtilDateAsMillis);
+```
+
