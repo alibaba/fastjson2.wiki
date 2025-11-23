@@ -1,10 +1,11 @@
 # 设计目标
-1. 使用ClassFile API代替内置的ASM
-2. 基于VarHandle/MethodHandle代替Unsafe
-3. 最低支持版本JDK 25
-4. 去掉fastjson 1.x兼容包
+1. 基于AI工具开发
+2. 使用ClassFile API代替内置的ASM
+3. 基于VarHandle/MethodHandle代替Unsafe
+4. 最低支持版本JDK 25
 5. 代码要兼顾性能和可维护性
-6. 基于AI工具开发
+6. 去掉fastjson 1.x兼容包
+
 
 # 时间表
 1. 2026-01-01开始，2027-01-01前发布
