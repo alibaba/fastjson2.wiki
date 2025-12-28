@@ -2,7 +2,7 @@
 ## 设计目标
 1. 基于AI工具开发
 2. 基于VarHandle/MethodHandle代替Unsafe
-3. 最低支持版本JDK 11
+3. 最低支持版本JDK 25
 4. 代码要兼顾性能和可维护性
 5. 去掉fastjson 1.x兼容包
 
