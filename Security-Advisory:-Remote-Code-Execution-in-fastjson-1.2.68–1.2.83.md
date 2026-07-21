@@ -70,6 +70,10 @@ No action required for this vulnerability. General security practices:
 - Do not explicitly enable `JSONReader.Feature.SupportAutoType` (deprecated)
 - If autoType capability is genuinely needed, use `ContextAutoTypeBeforeHandler` with a strict allowlist
 
+### Acknowledgements
+
+We thank Kirill Firsov of FearsOff Cybersecurity for discovering and responsibly disclosing this vulnerability.
+
 ---
 
 ## 中文
@@ -132,3 +136,7 @@ fastjson2 用户无需针对此漏洞采取任何行动。
 
 - 避免显式启用 `JSONReader.Feature.SupportAutoType`（已废弃）
 - 如确需 autoType 能力，使用 `ContextAutoTypeBeforeHandler` 配置严格白名单
+
+### 致谢
+
+感谢 FearsOff Cybersecurity 的 Kirill Firsov 发现并负责任地披露了该漏洞。
