@@ -2,10 +2,12 @@
 
 # 安全公告：fastjson 1.2.68–1.2.83 远程代码执行漏洞
 
-> **Date / 发布日期**：2026-07-21
+> **CVE**：CVE-2026-16723
+> **Date / 发布日期**：2026-07-21 (updated / 更新于 2026-07-29)
 > **Severity / 严重等级**：🔴 Critical / 严重
 > **Affected / 影响版本**：fastjson **1.2.68 – 1.2.83** (including 1.2.83, the last 1.x release / 含 1.2.83，即 1.x 最后一个版本)
-> **Not affected / 不影响**：All fastjson2 versions / fastjson2 所有版本
+> **Fixed in / 修复版本**：fastjson **1.2.84** ✅ ([release notes](https://github.com/alibaba/fastjson/releases/tag/1.2.84))
+> **Not affected / 不影响**：All fastjson2 versions / fastjson2 所有版本（见文末附注 / see note below）
 
 ---
 
@@ -36,6 +38,7 @@ Verified end-to-end on Spring Boot 2.x / 3.x / 4.x and JDK 8 / 11 / 17 / 21.
 
 | Condition | Reason |
 |-----------|--------|
+| **fastjson ≥ 1.2.84** | Fixed: URL-special type names are rejected before any resource probing or class loading |
 | **All fastjson2 versions** | Root cause architecturally eliminated |
 | SafeMode = true | Rejects all `@type` before the vulnerable path is reached |
 | noneautotype builds | Vulnerable code removed at compile time |
@@ -59,9 +62,12 @@ fastjson2 users need take no action regarding this vulnerability.
 
 | Priority | Action | Detail |
 |----------|--------|--------|
-| **P0** | Enable SafeMode | `-Dfastjson.parser.safeMode=true`, or `ParserConfig.getGlobalInstance().setSafeMode(true)`, or set in `fastjson.properties` |
+| **P0** | **Upgrade to fastjson 1.2.84** | Fixes this vulnerability: `com.alibaba:fastjson:1.2.84` ([release notes](https://github.com/alibaba/fastjson/releases/tag/1.2.84)) |
+| **P0** | Or enable SafeMode | `-Dfastjson.parser.safeMode=true`, or `ParserConfig.getGlobalInstance().setSafeMode(true)`, or set in `fastjson.properties` |
 | **P0** | Or switch to a noneautotype build | Maven example: `com.alibaba:fastjson:1.2.83_noneautotype` |
 | **P1** | Migrate to fastjson2 | Architecturally eliminates this vulnerability; safe under default configuration |
+
+The 1.2.84 fix rejects type names containing URL-special characters (`:`/`!`) in `ParserConfig.checkAutoType` and `TypeUtils.loadClass`, so a non-class-name string never reaches the resource probing or the class loader. It also verifies the accept name text after a whitelist hash match, stops an accept prefix from covering `ClassLoader`/`DataSource`/`RowSet` gadget base types, and closes a class-cache path that could return a blacklisted class on a repeated call.
 
 #### fastjson2 users
 
@@ -103,6 +109,7 @@ fastjson 1.2.68 至 1.2.83 存在一条远程代码执行（RCE）漏洞。该�
 
 | 条件 | 原因 |
 |------|------|
+| **fastjson ≥ 1.2.84** | 已修复：含 URL 特殊字符的类型名在任何资源探测或类加载之前即被拒绝 |
 | **fastjson2 所有版本** | 架构上已消除此漏洞根因 |
 | SafeMode = true | 在漏洞触发路径之前即拒绝所有 `@type` |
 | noneautotype 版本 | 漏洞相关代码在编译期被移除 |
@@ -126,9 +133,12 @@ fastjson2 用户无需针对此漏洞采取任何行动。
 
 | 优先级 | 措施 | 说明 |
 |--------|------|------|
-| **P0** | 启用 SafeMode | `-Dfastjson.parser.safeMode=true`，或 `ParserConfig.getGlobalInstance().setSafeMode(true)`，或在 `fastjson.properties` 中设置 |
+| **P0** | **升级至 fastjson 1.2.84** | 修复此漏洞：`com.alibaba:fastjson:1.2.84`（[release notes](https://github.com/alibaba/fastjson/releases/tag/1.2.84)） |
+| **P0** | 或启用 SafeMode | `-Dfastjson.parser.safeMode=true`，或 `ParserConfig.getGlobalInstance().setSafeMode(true)`，或在 `fastjson.properties` 中设置 |
 | **P0** | 或切换 noneautotype 版本 | Maven 坐标示例：`com.alibaba:fastjson:1.2.83_noneautotype` |
 | **P1** | 迁移至 fastjson2 | 从架构上消除此漏洞，且默认配置即安全 |
+
+1.2.84 的修复：在 `ParserConfig.checkAutoType` 和 `TypeUtils.loadClass` 中拒绝包含 URL 特殊字符（`:`/`!`）的类型名，使非类名字符串不会到达资源探测或类加载器；白名单 hash 命中后增加文本回验；accept 前缀不再覆盖 `ClassLoader`/`DataSource`/`RowSet` 危险基类；并修复了重复调用可能从缓存返回黑名单类的问题。
 
 #### fastjson2 用户
 
@@ -140,3 +150,15 @@ fastjson2 用户无需针对此漏洞采取任何行动。
 ### 致谢
 
 感谢 FearsOff Cybersecurity 的 Kirill Firsov 发现并负责任地披露了该漏洞。
+
+---
+
+## Note: fastjson2 and 2.0.63 / 附注：fastjson2 与 2.0.63
+
+This advisory covers **CVE-2026-16723**, which is specific to the fastjson 1.x codebase: fastjson1's `checkAutoType` probes user-controlled type names with `getResourceAsStream`, and fastjson2 has no such probing path, so fastjson2 is not affected **by this CVE**.
+
+Independently, a separate AutoType hardening issue in fastjson2 (different root cause, publicly reported by Changting Tech) was fixed in **fastjson2 2.0.63** ([release notes](https://github.com/alibaba/fastjson2/releases/tag/2.0.63)). If you run fastjson2, upgrade to **2.0.63 or later**.
+
+本公告针对的是 **CVE-2026-16723**，仅存在于 fastjson 1.x 代码库：fastjson1 的 `checkAutoType` 会对用户可控的类型名调用 `getResourceAsStream` 进行资源探测，fastjson2 不存在该路径，因此 fastjson2 不受**此 CVE** 影响。
+
+另外，fastjson2 存在一个独立的 AutoType 加固问题（根因不同，由长亭科技公开报告），已在 **fastjson2 2.0.63** 中修复（[release notes](https://github.com/alibaba/fastjson2/releases/tag/2.0.63)）。使用 fastjson2 的用户请升级到 **2.0.63 及以上**。
